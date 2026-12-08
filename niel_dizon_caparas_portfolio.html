@@ -1,0 +1,2182 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Niel Dizon Caparas | Medical Claims Specialist & Accounting Professional</title>
+  <meta name="description" content="Portfolio of Niel Dizon Caparas — Medical Claims Specialist & Accounting Professional delivering accurate, compliant administrative support for healthcare teams and small businesses." />
+  
+  <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+          },
+          colors: {
+            navy: {
+              900: '#0F2942',
+            },
+            slate: {
+              850: '#172033',
+              900: '#0F172A',
+            },
+            teal: {
+              650: '#0B7A70',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Custom subtle transitions & utility styling */
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #F8FAFC;
+      color: #0F172A;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, .font-display {
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+    }
+
+    .page-view {
+      display: none;
+      animation: fadeSlideIn 0.32s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    .page-view.active {
+      display: block;
+    }
+
+    @keyframes fadeSlideIn {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Custom subtle background grid pattern */
+    .bg-subtle-grid {
+      background-image: radial-gradient(#CBD5E1 0.85px, transparent 0.85px);
+      background-size: 24px 24px;
+    }
+
+    /* Live Edit Mode Styling */
+    body.edit-mode-active [data-editable] {
+      outline: 1.5px dashed #0D9488;
+      outline-offset: 3px;
+      border-radius: 6px;
+      transition: background-color 0.15s ease, outline-color 0.15s ease;
+      cursor: text;
+    }
+
+    body.edit-mode-active [data-editable]:hover {
+      background-color: rgba(13, 148, 136, 0.06);
+    }
+
+    body.edit-mode-active [data-editable]:focus {
+      outline: 2px solid #0F2942;
+      background-color: #FFFFFF;
+    }
+
+    .edit-only {
+      display: none;
+    }
+
+    body.edit-mode-active .edit-only {
+      display: inline-flex;
+    }
+
+    body.edit-mode-active .edit-only-block {
+      display: block;
+    }
+
+    /* Print styling for Resume Modal */
+    @media print {
+      body * {
+        visibility: hidden;
+      }
+      #resume-printable-area, #resume-printable-area * {
+        visibility: visible;
+      }
+      #resume-printable-area {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        padding: 0;
+        margin: 0;
+        box-shadow: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-[#F8FAFC] text-[#0F172A] selection:bg-teal-100 selection:text-teal-900">
+
+  <!-- Interactive Editor & Shareable Link Utility Bar -->
+  <div id="portfolio-studio-bar" class="bg-[#0F2942] text-white border-b border-slate-700/80 text-xs">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex flex-wrap items-center justify-between gap-2.5">
+      <div class="flex items-center gap-2.5">
+        <span id="studio-status-dot" class="w-2 h-2 rounded-full bg-teal-400"></span>
+        <span id="studio-status-text" class="font-medium text-slate-200">
+          Live Portfolio &bull; Click <strong class="text-white">Edit Portfolio</strong> to customize text, skills &amp; photo
+        </span>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <!-- Toggle Edit Mode -->
+        <button id="toggle-edit-btn" onclick="toggleEditMode()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg font-semibold bg-teal-600 hover:bg-teal-500 text-white transition-colors">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+          </svg>
+          <span id="toggle-edit-label">Edit Portfolio</span>
+        </button>
+
+        <!-- Copy Shareable Link -->
+        <button onclick="copyShareableLink()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg font-semibold bg-white/10 hover:bg-white/20 text-white border border-white/15 transition-colors">
+          <svg class="w-3.5 h-3.5 text-teal-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1" />
+          </svg>
+          Copy Shareable Link
+        </button>
+
+        <!-- Export / Download Edited HTML -->
+        <button onclick="exportEditedHTML()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg font-semibold bg-white text-[#0F2942] hover:bg-slate-100 transition-colors">
+          <svg class="w-3.5 h-3.5 text-teal-700" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+          </svg>
+          Export Edited HTML
+        </button>
+
+        <!-- Reset Edits (Visible in Edit Mode) -->
+        <button onclick="resetPortfolioEdits()" class="edit-only items-center gap-1 px-2.5 py-1.5 rounded-lg font-medium bg-rose-500/20 hover:bg-rose-500/30 text-rose-200 border border-rose-400/30 transition-colors">
+          Reset
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hidden File Input for Profile Photo Upload -->
+  <input type="file" id="profile-photo-input" accept="image/*" class="hidden" onchange="handlePhotoUpload(event)" />
+
+  <!-- Sticky Top Navigation Bar -->
+  <header class="sticky top-0 z-40 w-full bg-white/95 backdrop-blur-md border-b border-slate-200/80 transition-all">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 sm:h-20">
+        
+        <!-- Brand Mark -->
+        <button onclick="navigateTo('home')" class="flex items-center gap-3 text-left group focus:outline-none">
+          <div class="relative w-10 h-10 rounded-full overflow-hidden bg-slate-100 border border-slate-300/90 shadow-sm shrink-0 group-hover:border-teal-600 transition-colors">
+            <img
+              src="image_2.jpeg"
+              alt="Niel Dizon Caparas"
+              class="profile-avatar-img w-full h-full object-cover object-top"
+              onerror="if(!this.dataset.fallback){this.dataset.fallback='1';this.src='image.jpeg';}else{this.style.display='none';this.nextElementSibling.style.display='flex';}"
+            />
+            <div class="profile-avatar-fallback hidden w-full h-full bg-[#0F2942] text-white items-center justify-center font-display font-bold text-sm tracking-tight">
+              NDC
+            </div>
+          </div>
+          <div>
+            <span data-editable="brand-name" class="block font-display font-bold text-[#0F2942] text-base sm:text-lg leading-tight tracking-tight">
+              Niel Dizon Caparas
+            </span>
+            <span data-editable="brand-sub" class="block text-[11px] sm:text-xs text-slate-500 font-medium">
+              Medical Claims &amp; Accounting
+            </span>
+          </div>
+        </button>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden md:flex items-center gap-1 lg:gap-2" aria-label="Main Navigation">
+          <button data-nav="home" onclick="navigateTo('home')" class="nav-link px-3.5 py-2 rounded-lg text-sm font-medium transition-colors text-slate-900 bg-slate-100">
+            Home
+          </button>
+          <button data-nav="about" onclick="navigateTo('about')" class="nav-link px-3.5 py-2 rounded-lg text-sm font-medium transition-colors text-slate-600 hover:text-slate-900 hover:bg-slate-50">
+            About Me
+          </button>
+          <button data-nav="services" onclick="navigateTo('services')" class="nav-link px-3.5 py-2 rounded-lg text-sm font-medium transition-colors text-slate-600 hover:text-slate-900 hover:bg-slate-50">
+            Services
+          </button>
+          <button data-nav="credentials" onclick="navigateTo('credentials')" class="nav-link px-3.5 py-2 rounded-lg text-sm font-medium transition-colors text-slate-600 hover:text-slate-900 hover:bg-slate-50">
+            Credentials
+          </button>
+          <button data-nav="contact" onclick="navigateTo('contact')" class="nav-link px-3.5 py-2 rounded-lg text-sm font-medium transition-colors text-slate-600 hover:text-slate-900 hover:bg-slate-50">
+            Contact
+          </button>
+        </nav>
+
+        <!-- Right Quick Action (Desktop) + Mobile Menu Toggle -->
+        <div class="flex items-center gap-3">
+          <button onclick="openResumeModal()" class="hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-semibold text-teal-800 bg-teal-50 border border-teal-200/80 hover:bg-teal-100 transition-colors">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+            </svg>
+            Resume
+          </button>
+
+          <!-- Mobile Hamburger Button -->
+          <button id="mobile-menu-btn" onclick="toggleMobileMenu()" aria-label="Toggle Menu" aria-expanded="false" class="md:hidden p-2.5 rounded-xl text-slate-700 hover:bg-slate-100 border border-slate-200/80 focus:outline-none">
+            <svg id="menu-icon-open" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+            <svg id="menu-icon-close" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Dropdown -->
+    <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-slate-200 px-4 pt-2 pb-5 space-y-1.5 shadow-lg">
+      <button data-nav-mobile="home" onclick="navigateTo('home'); toggleMobileMenu(false)" class="mobile-nav-link w-full text-left px-4 py-3 rounded-xl text-sm font-semibold bg-slate-100 text-slate-900">
+        Home
+      </button>
+      <button data-nav-mobile="about" onclick="navigateTo('about'); toggleMobileMenu(false)" class="mobile-nav-link w-full text-left px-4 py-3 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-50">
+        About Me
+      </button>
+      <button data-nav-mobile="services" onclick="navigateTo('services'); toggleMobileMenu(false)" class="mobile-nav-link w-full text-left px-4 py-3 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-50">
+        Services
+      </button>
+      <button data-nav-mobile="credentials" onclick="navigateTo('credentials'); toggleMobileMenu(false)" class="mobile-nav-link w-full text-left px-4 py-3 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-50">
+        Credentials
+      </button>
+      <button data-nav-mobile="contact" onclick="navigateTo('contact'); toggleMobileMenu(false)" class="mobile-nav-link w-full text-left px-4 py-3 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-50">
+        Contact
+      </button>
+      <div class="pt-2 border-t border-slate-100">
+        <button onclick="openResumeModal(); toggleMobileMenu(false)" class="w-full flex items-center justify-center gap-2 px-4 py-3 rounded-xl text-sm font-semibold text-white bg-teal-700 hover:bg-teal-800 transition-colors">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+          </svg>
+          Download Resume
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="flex-grow">
+
+    <!-- ========================================================= -->
+    <!-- 1. HOME PAGE VIEW                                         -->
+    <!-- ========================================================= -->
+    <section id="view-home" class="page-view active">
+      <!-- Hero Section -->
+      <div class="relative overflow-hidden bg-white border-b border-slate-200/80">
+        <div class="absolute inset-0 bg-subtle-grid opacity-45 pointer-events-none"></div>
+        <div class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 lg:py-24">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+            
+            <!-- Left Column: Hero Copy & CTAs -->
+            <div class="lg:col-span-8 space-y-6">
+              <!-- Eyebrow Badge -->
+              <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-teal-50 border border-teal-200/80 text-teal-800 text-xs sm:text-sm font-medium">
+                <span class="w-2 h-2 rounded-full bg-teal-600 animate-pulse"></span>
+                <span data-editable="hero-badge">Available for Remote Opportunities</span>
+              </div>
+
+              <!-- Headline & Role -->
+              <div class="space-y-3">
+                <h1 data-editable="hero-name" class="text-3xl sm:text-5xl lg:text-[3.25rem] font-bold text-[#0F2942] tracking-tight leading-[1.12]">
+                  Niel Dizon Caparas
+                </h1>
+                <p data-editable="hero-role" class="text-lg sm:text-2xl font-display font-semibold text-teal-700 tracking-tight">
+                  Medical Claims Specialist &amp; Accounting Professional
+                </p>
+              </div>
+
+              <!-- Bio Paragraph -->
+              <p data-editable="hero-bio" class="text-base sm:text-lg text-slate-600 leading-relaxed max-w-2xl">
+                Detail‑oriented remote professional with multi‑year hands‑on experience in medical claims voice support and accounting work. I deliver accurate, compliant administrative support for healthcare teams and small businesses.
+              </p>
+
+              <!-- Primary Action Buttons -->
+              <div class="pt-2 flex flex-wrap items-center gap-3 sm:gap-4">
+                <button onclick="openResumeModal()" class="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-xl bg-[#0F2942] text-white text-sm font-semibold shadow-sm hover:bg-slate-800 active:scale-[0.99] transition-all">
+                  <svg class="w-4 h-4 text-teal-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                  </svg>
+                  Download Resume
+                </button>
+
+                <button onclick="navigateTo('credentials')" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-white text-slate-800 text-sm font-semibold border border-slate-300 shadow-sm hover:bg-slate-50 hover:border-slate-400 active:scale-[0.99] transition-all">
+                  View My Experience
+                  <svg class="w-4 h-4 text-slate-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+                  </svg>
+                </button>
+
+                <button onclick="navigateTo('contact')" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-teal-700 text-white text-sm font-semibold shadow-sm hover:bg-teal-800 active:scale-[0.99] transition-all">
+                  Contact Me
+                </button>
+              </div>
+            </div>
+
+            <!-- Right Column: Executive Profile Summary Card -->
+            <div class="lg:col-span-4">
+              <div class="bg-slate-50/90 border border-slate-200 rounded-2xl p-6 sm:p-7 shadow-sm space-y-5">
+                <div class="flex flex-col items-center text-center pb-5 border-b border-slate-200/80">
+                  <div class="relative w-28 h-28 sm:w-32 sm:h-32 rounded-2xl overflow-hidden bg-white border border-slate-200/90 shadow-sm mb-3">
+                    <img
+                      src="image_2.jpeg"
+                      alt="Niel Dizon Caparas — Medical Claims Specialist & Accounting Professional"
+                      class="profile-avatar-img w-full h-full object-cover object-top"
+                      onerror="if(!this.dataset.fallback){this.dataset.fallback='1';this.src='image.jpeg';}else{this.style.display='none';this.nextElementSibling.style.display='flex';}"
+                    />
+                    <div class="profile-avatar-fallback hidden w-full h-full bg-[#0F2942] text-white items-center justify-center font-display font-bold text-2xl">
+                      NDC
+                    </div>
+                  </div>
+                  <button type="button" onclick="triggerPhotoUpload()" class="edit-only items-center gap-1.5 px-3 py-1 mb-2 rounded-lg bg-teal-50 text-teal-800 border border-teal-200 text-xs font-semibold hover:bg-teal-100 transition-colors">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                    </svg>
+                    Change Photo
+                  </button>
+                  <div>
+                    <h2 data-editable="snap-name" class="font-bold text-[#0F2942] text-base">Niel Dizon Caparas</h2>
+                    <p data-editable="snap-title" class="text-xs font-medium text-teal-700 mt-0.5">Executive Snapshot</p>
+                    <p data-editable="snap-loc" class="text-xs text-slate-500 mt-0.5">Angeles City, Pampanga, Philippines</p>
+                  </div>
+                </div>
+
+                <ul class="space-y-3.5 text-sm">
+                  <li class="flex items-start gap-3">
+                    <span class="mt-0.5 w-5 h-5 rounded-md bg-teal-100 text-teal-800 flex items-center justify-center shrink-0">
+                      <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                    </span>
+                    <div>
+                      <span data-editable="snap-edu-title" class="font-semibold text-slate-800 block">B.S. Accounting Information System</span>
+                      <span data-editable="snap-edu-sub" class="text-xs text-slate-500">City College of Angeles (2019–2025)</span>
+                    </div>
+                  </li>
+                  <li class="flex items-start gap-3">
+                    <span class="mt-0.5 w-5 h-5 rounded-md bg-teal-100 text-teal-800 flex items-center justify-center shrink-0">
+                      <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                    </span>
+                    <div>
+                      <span data-editable="snap-claims-title" class="font-semibold text-slate-800 block">US Healthcare Claims (2022–2026)</span>
+                      <span data-editable="snap-claims-sub" class="text-xs text-slate-500">Benefits, Eligibility, Appeals, Prior Auth &amp; EOBs</span>
+                    </div>
+                  </li>
+                  <li class="flex items-start gap-3">
+                    <span class="mt-0.5 w-5 h-5 rounded-md bg-teal-100 text-teal-800 flex items-center justify-center shrink-0">
+                      <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                    </span>
+                    <div>
+                      <span data-editable="snap-acc-title" class="font-semibold text-slate-800 block">Bookkeeping &amp; BIR Compliance</span>
+                      <span data-editable="snap-acc-sub" class="text-xs text-slate-500">Xero, GL, 1601C, 1601E &amp; Form 2307</span>
+                    </div>
+                  </li>
+                </ul>
+
+                <div class="pt-3 border-t border-slate-200/80 flex items-center justify-between text-xs text-slate-500">
+                  <span>Tools: <strong data-editable="snap-tools" class="text-slate-700 font-medium">Xero • Salesforce • Genesys • EzCap • Quickcap</strong></span>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+      <!-- Value Pillars Strip -->
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          
+          <div class="bg-white border border-slate-200/90 rounded-2xl p-6 shadow-sm hover:border-teal-300 transition-colors">
+            <div class="w-10 h-10 rounded-xl bg-teal-50 text-teal-700 flex items-center justify-center mb-4">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+              </svg>
+            </div>
+            <h3 data-editable="pillar1-title" class="font-bold text-slate-900 text-base mb-1.5">Healthcare Claims Accuracy</h3>
+            <p data-editable="pillar1-desc" class="text-sm text-slate-600 leading-relaxed">
+              Thorough insurance benefit verification, prior authorization coordination, appeal tracking, and clear EOB explanations.
+            </p>
+          </div>
+
+          <div class="bg-white border border-slate-200/90 rounded-2xl p-6 shadow-sm hover:border-teal-300 transition-colors">
+            <div class="w-10 h-10 rounded-xl bg-sky-50 text-sky-700 flex items-center justify-center mb-4">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
+              </svg>
+            </div>
+            <h3 data-editable="pillar2-title" class="font-bold text-slate-900 text-base mb-1.5">Bookkeeping &amp; BIR Compliance</h3>
+            <p data-editable="pillar2-desc" class="text-sm text-slate-600 leading-relaxed">
+              Structured general ledger tracking, Xero administration, check vouchers, remittance reports, and accurate BIR tax filings.
+            </p>
+          </div>
+
+          <div class="bg-white border border-slate-200/90 rounded-2xl p-6 shadow-sm hover:border-teal-300 transition-colors">
+            <div class="w-10 h-10 rounded-xl bg-slate-100 text-slate-800 flex items-center justify-center mb-4">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9" />
+              </svg>
+            </div>
+            <h3 data-editable="pillar3-title" class="font-bold text-slate-900 text-base mb-1.5">Remote-Ready Execution</h3>
+            <p data-editable="pillar3-desc" class="text-sm text-slate-600 leading-relaxed">
+              Self-directed, deadline-conscious workflow with transparent client communication and organized documentation.
+            </p>
+          </div>
+
+        </div>
+
+        <!-- Quick Navigation Preview Banner -->
+        <div class="mt-10 bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 shadow-sm">
+          <div>
+            <span class="text-xs font-semibold uppercase tracking-wider text-teal-700">Explore Portfolio</span>
+            <h2 class="text-xl font-bold text-slate-900 mt-1">Need specialized administrative or accounting support?</h2>
+            <p class="text-sm text-slate-600 mt-1">Review my service offerings, work background, and software proficiencies.</p>
+          </div>
+          <div class="flex flex-wrap gap-3 shrink-0">
+            <button onclick="navigateTo('about')" class="px-4 py-2.5 rounded-xl text-sm font-medium bg-slate-100 text-slate-800 hover:bg-slate-200 transition-colors">
+              About Me
+            </button>
+            <button onclick="navigateTo('services')" class="px-4 py-2.5 rounded-xl text-sm font-medium bg-slate-100 text-slate-800 hover:bg-slate-200 transition-colors">
+              Services
+            </button>
+            <button onclick="navigateTo('credentials')" class="px-4 py-2.5 rounded-xl text-sm font-medium bg-slate-900 text-white hover:bg-slate-800 transition-colors">
+              Credentials &rarr;
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ========================================================= -->
+    <!-- 2. ABOUT ME PAGE VIEW                                     -->
+    <!-- ========================================================= -->
+    <section id="view-about" class="page-view">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+        
+        <!-- Page Header -->
+        <div class="max-w-3xl mb-10">
+          <span class="inline-block text-xs font-semibold uppercase tracking-wider text-teal-700 mb-2">Background &amp; Approach</span>
+          <h1 data-editable="about-heading" class="text-3xl sm:text-4xl font-bold text-[#0F2942] tracking-tight">About Me</h1>
+          <p data-editable="about-subtitle" class="text-slate-500 mt-2 text-base">Combining structured accounting discipline with responsive healthcare claims administration.</p>
+        </div>
+
+        <!-- Primary Bio Card -->
+        <div class="bg-white border border-slate-200 rounded-2xl p-6 sm:p-9 shadow-sm mb-8">
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-7 md:gap-9 items-center">
+            <!-- Portrait Frame -->
+            <div class="md:col-span-4 flex flex-col items-center">
+              <div class="w-44 h-48 sm:w-52 sm:h-56 rounded-2xl overflow-hidden bg-slate-50 border border-slate-200/90 shadow-sm">
+                <img
+                  src="image_2.jpeg"
+                  alt="Portrait of Niel Dizon Caparas"
+                  class="profile-avatar-img w-full h-full object-cover object-top"
+                  onerror="if(!this.dataset.fallback){this.dataset.fallback='1';this.src='image.jpeg';}else{this.style.display='none';this.nextElementSibling.style.display='flex';}"
+                />
+                <div class="profile-avatar-fallback hidden w-full h-full bg-[#0F2942] text-white items-center justify-center font-display font-bold text-3xl">
+                  NDC
+                </div>
+              </div>
+              <button type="button" onclick="triggerPhotoUpload()" class="edit-only items-center gap-1.5 px-3 py-1 mt-2.5 rounded-lg bg-teal-50 text-teal-800 border border-teal-200 text-xs font-semibold hover:bg-teal-100 transition-colors">
+                Change Photo
+              </button>
+              <div class="mt-3 text-center">
+                <span data-editable="about-card-name" class="block text-sm font-bold text-slate-900">Niel Dizon Caparas</span>
+                <span data-editable="about-card-degree" class="block text-xs text-slate-500">B.S. Accounting Information System • CCA</span>
+              </div>
+            </div>
+
+            <!-- Bio Copy -->
+            <div class="md:col-span-8 prose prose-slate max-w-none space-y-4">
+              <p data-editable="about-p1" class="text-base sm:text-lg text-slate-700 leading-relaxed">
+                I hold a <strong class="font-semibold text-slate-900">Bachelor of Science in Accounting Information System</strong> from <strong class="font-semibold text-slate-900">City College of Angeles (2019–2025)</strong>. I have worked as a <strong class="font-semibold text-slate-900">Medical Claims Voice Agent</strong> (USHealthmark Global Corp., Global Clinical Services BPO), <strong class="font-semibold text-slate-900">Junior Accountant</strong> (SMS Professional), and <strong class="font-semibold text-slate-900">Accounting Intern</strong> (Global Clinical Services BPO).
+              </p>
+              <p data-editable="about-p2" class="text-base sm:text-lg text-slate-700 leading-relaxed">
+                In my claims roles, I verified insurance benefits, monitored claim and appeal statuses, reviewed supporting documents, processed prior authorization, and explained EOBs to clients using <strong class="font-semibold text-slate-900">Salesforce, Genesys, EzCap, and Quickcap</strong>. My accounting work included tracking income and expenses, journal entries, preparing BIR tax documents (<strong class="font-semibold text-slate-900">1601C, 1601E, and Form 2307</strong>), check vouchers, remittance reports and timesheets.
+              </p>
+              <p data-editable="about-p3" class="text-base sm:text-lg text-slate-700 leading-relaxed">
+                I work carefully, independently, and prioritize clear client communication.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Dual-Domain Expertise Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+          
+          <!-- Domain 1: Healthcare Claims -->
+          <div class="bg-white border border-slate-200 rounded-2xl p-6 sm:p-7 shadow-sm">
+            <div class="flex items-center gap-3 mb-4">
+              <div class="w-10 h-10 rounded-xl bg-teal-50 text-teal-700 flex items-center justify-center">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+                </svg>
+              </div>
+              <h2 class="text-lg font-bold text-slate-900">Medical Claims Operations</h2>
+            </div>
+            <p class="text-sm text-slate-600 leading-relaxed mb-4">
+              Hands-on experience navigating payer policies, resolving claim bottlenecks, and guiding patients and providers through benefit details with clarity and empathy.
+            </p>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-3 py-1 rounded-lg bg-slate-100 text-slate-700 text-xs font-medium">Benefits &amp; Eligibility</span>
+              <span class="px-3 py-1 rounded-lg bg-slate-100 text-slate-700 text-xs font-medium">Claims &amp; Appeals</span>
+              <span class="px-3 py-1 rounded-lg bg-slate-100 text-slate-700 text-xs font-medium">Prior Authorization</span>
+              <span class="px-3 py-1 rounded-lg bg-slate-100 text-slate-700 text-xs font-medium">EOB Explanations</span>
+            </div>
+          </div>
+
+          <!-- Domain 2: Accounting & Tax -->
+          <div class="bg-white border border-slate-200 rounded-2xl p-6 sm:p-7 shadow-sm">
+            <div class="flex items-center gap-3 mb-4">
+              <div class="w-10 h-10 rounded-xl bg-sky-50 text-sky-700 flex items-center justify-center">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 14l6-6m-5.5.5h.01m4.99 5h.01M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16l3.5-2 3.5 2 3.5-2 3.5 2z" />
+                </svg>
+              </div>
+              <h2 class="text-lg font-bold text-slate-900">Accounting &amp; Financial Control</h2>
+            </div>
+            <p class="text-sm text-slate-600 leading-relaxed mb-4">
+              Grounded in Accounting Information Systems, maintaining accurate financial records, timely tax documentation, and clean audit-ready reporting.
+            </p>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-3 py-1 rounded-lg bg-slate-100 text-slate-700 text-xs font-medium">Journal Entries</span>
+              <span class="px-3 py-1 rounded-lg bg-slate-100 text-slate-700 text-xs font-medium">BIR 1601C, 1601E &amp; 2307</span>
+              <span class="px-3 py-1 rounded-lg bg-slate-100 text-slate-700 text-xs font-medium">Check Vouchers</span>
+              <span class="px-3 py-1 rounded-lg bg-slate-100 text-slate-700 text-xs font-medium">Remittance &amp; Timesheets</span>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Core Work Principles -->
+        <div class="bg-slate-900 text-white rounded-2xl p-6 sm:p-8">
+          <h3 class="text-base font-semibold text-teal-400 uppercase tracking-wider mb-4">How I Work</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
+            <div>
+              <h4 class="font-bold text-white text-base mb-1">Careful &amp; Compliant</h4>
+              <p class="text-sm text-slate-300 leading-relaxed">Double-checking figures, policy rules, and supporting documentation before submission.</p>
+            </div>
+            <div>
+              <h4 class="font-bold text-white text-base mb-1">Independent Execution</h4>
+              <p class="text-sm text-slate-300 leading-relaxed">Proactive task management suited for remote teams requiring reliable follow-through.</p>
+            </div>
+            <div>
+              <h4 class="font-bold text-white text-base mb-1">Clear Communication</h4>
+              <p class="text-sm text-slate-300 leading-relaxed">Translating complex EOBs and financial summaries into plain, actionable updates.</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- ========================================================= -->
+    <!-- 3. SERVICES PAGE VIEW                                     -->
+    <!-- ========================================================= -->
+    <section id="view-services" class="page-view">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+        
+        <!-- Page Header -->
+        <div class="max-w-3xl mb-10">
+          <span class="inline-block text-xs font-semibold uppercase tracking-wider text-teal-700 mb-2">What I Offer</span>
+          <h1 data-editable="services-heading" class="text-3xl sm:text-4xl font-bold text-[#0F2942] tracking-tight">Services</h1>
+          <p data-editable="services-subtitle" class="text-slate-600 mt-2 text-base">
+            Reliable, remote administrative and financial support tailored for healthcare providers, billing teams, and small businesses.
+          </p>
+        </div>
+
+        <!-- 3 Service Pillars Grid -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-7">
+          
+          <!-- Service 1: Medical Claims Admin -->
+          <div class="bg-white border border-slate-200 rounded-2xl p-7 shadow-sm flex flex-col justify-between hover:shadow-md hover:border-teal-300 transition-all">
+            <div>
+              <div class="w-12 h-12 rounded-2xl bg-teal-50 border border-teal-100 text-teal-700 flex items-center justify-center mb-5">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                </svg>
+              </div>
+              <span class="text-xs font-semibold text-teal-700 uppercase tracking-wider">01 / Healthcare</span>
+              <h2 data-editable="svc1-title" class="text-xl font-bold text-slate-900 mt-1 mb-4">Medical Claims Admin</h2>
+              
+              <ul class="space-y-3 text-sm text-slate-700">
+                <li class="flex items-start gap-2.5">
+                  <svg class="w-4 h-4 text-teal-600 mt-0.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                  <span data-editable="svc1-item1">Insurance benefit verification</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <svg class="w-4 h-4 text-teal-600 mt-0.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                  <span data-editable="svc1-item2">Claims and appeal status tracking</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <svg class="w-4 h-4 text-teal-600 mt-0.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                  <span data-editable="svc1-item3">Appeal document review</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <svg class="w-4 h-4 text-teal-600 mt-0.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                  <span data-editable="svc1-item4">Prior authorization support</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <svg class="w-4 h-4 text-teal-600 mt-0.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                  <span data-editable="svc1-item5">Client‑friendly EOB explanation</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="mt-7 pt-5 border-t border-slate-100">
+              <button onclick="selectServiceAndContact('Medical Claims Admin')" class="w-full py-2.5 px-4 rounded-xl bg-slate-50 hover:bg-teal-50 text-slate-800 hover:text-teal-800 font-semibold text-xs border border-slate-200 hover:border-teal-200 transition-colors">
+                Inquire About Medical Claims &rarr;
+              </button>
+            </div>
+          </div>
+
+          <!-- Service 2: Accounting & Financial Admin -->
+          <div class="bg-white border border-slate-200 rounded-2xl p-7 shadow-sm flex flex-col justify-between hover:shadow-md hover:border-sky-300 transition-all">
+            <div>
+              <div class="w-12 h-12 rounded-2xl bg-sky-50 border border-sky-100 text-sky-700 flex items-center justify-center mb-5">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+              </div>
+              <span class="text-xs font-semibold text-sky-700 uppercase tracking-wider">02 / Finance</span>
+              <h2 data-editable="svc2-title" class="text-xl font-bold text-slate-900 mt-1 mb-4">Accounting &amp; Financial Admin</h2>
+              
+              <ul class="space-y-3 text-sm text-slate-700">
+                <li class="flex items-start gap-2.5">
+                  <svg class="w-4 h-4 text-sky-600 mt-0.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                  <span data-editable="svc2-item1">Income / expense tracking</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <svg class="w-4 h-4 text-sky-600 mt-0.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                  <span data-editable="svc2-item2">General ledger support</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <svg class="w-4 h-4 text-sky-600 mt-0.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                  <span data-editable="svc2-item3">BIR compliance document preparation</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <svg class="w-4 h-4 text-sky-600 mt-0.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                  <span data-editable="svc2-item4">Xero‑based admin work</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <svg class="w-4 h-4 text-sky-600 mt-0.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                  <span data-editable="svc2-item5">Voucher and report preparation</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="mt-7 pt-5 border-t border-slate-100">
+              <button onclick="selectServiceAndContact('Accounting & Financial Admin')" class="w-full py-2.5 px-4 rounded-xl bg-slate-50 hover:bg-sky-50 text-slate-800 hover:text-sky-800 font-semibold text-xs border border-slate-200 hover:border-sky-200 transition-colors">
+                Inquire About Accounting Admin &rarr;
+              </button>
+            </div>
+          </div>
+
+          <!-- Service 3: General Admin -->
+          <div class="bg-white border border-slate-200 rounded-2xl p-7 shadow-sm flex flex-col justify-between hover:shadow-md hover:border-slate-300 transition-all">
+            <div>
+              <div class="w-12 h-12 rounded-2xl bg-slate-100 border border-slate-200 text-slate-800 flex items-center justify-center mb-5">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
+                </svg>
+              </div>
+              <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider">03 / Operations</span>
+              <h2 data-editable="svc3-title" class="text-xl font-bold text-slate-900 mt-1 mb-4">General Admin</h2>
+              
+              <ul class="space-y-3 text-sm text-slate-700">
+                <li class="flex items-start gap-2.5">
+                  <svg class="w-4 h-4 text-slate-700 mt-0.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                  <span data-editable="svc3-item1">Client communication</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <svg class="w-4 h-4 text-slate-700 mt-0.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                  <span data-editable="svc3-item2">Document organization</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <svg class="w-4 h-4 text-slate-700 mt-0.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                  <span data-editable="svc3-item3">Data entry</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <svg class="w-4 h-4 text-slate-700 mt-0.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                  <span data-editable="svc3-item4">Meeting coordination</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="mt-7 pt-5 border-t border-slate-100">
+              <button onclick="selectServiceAndContact('General Admin')" class="w-full py-2.5 px-4 rounded-xl bg-slate-50 hover:bg-slate-100 text-slate-800 font-semibold text-xs border border-slate-200 transition-colors">
+                Inquire About General Admin &rarr;
+              </button>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Bottom CTA Card -->
+        <div class="mt-10 bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 shadow-sm">
+          <div>
+            <h3 class="text-lg font-bold text-slate-900">Looking for a dedicated remote team member?</h3>
+            <p class="text-sm text-slate-600 mt-0.5">Available for part-time, full-time, or project-based remote administrative support.</p>
+          </div>
+          <button onclick="navigateTo('contact')" class="px-6 py-3 rounded-xl bg-teal-700 text-white text-sm font-semibold hover:bg-teal-800 transition-colors shrink-0">
+            Get in Touch
+          </button>
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- ========================================================= -->
+    <!-- 4. CREDENTIALS PAGE VIEW                                  -->
+    <!-- ========================================================= -->
+    <section id="view-credentials" class="page-view">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+        
+        <!-- Page Header -->
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+          <div>
+            <span class="inline-block text-xs font-semibold uppercase tracking-wider text-teal-700 mb-2">Experience, Education &amp; Skills</span>
+            <h1 data-editable="cred-heading" class="text-3xl sm:text-4xl font-bold text-[#0F2942] tracking-tight">Credentials</h1>
+          </div>
+          <button onclick="openResumeModal()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#0F2942] text-white text-xs sm:text-sm font-semibold hover:bg-slate-800 transition-colors self-start sm:self-auto">
+            <svg class="w-4 h-4 text-teal-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+            </svg>
+            Printable Resume
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+          
+          <!-- Left 7 Cols: Work History, Education & Activities -->
+          <div class="lg:col-span-7 space-y-8">
+            
+            <!-- Work History Card -->
+            <div class="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 shadow-sm">
+              <div class="flex items-center justify-between gap-2.5 mb-6">
+                <div class="flex items-center gap-2.5">
+                  <div class="w-8 h-8 rounded-lg bg-teal-50 text-teal-700 flex items-center justify-center">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                    </svg>
+                  </div>
+                  <h2 class="text-xl font-bold text-slate-900">Work History</h2>
+                </div>
+                <button type="button" onclick="addExperienceEntry()" class="edit-only items-center gap-1 px-3 py-1 rounded-lg bg-teal-50 text-teal-800 border border-teal-200 text-xs font-semibold hover:bg-teal-100">
+                  + Add Role
+                </button>
+              </div>
+
+              <!-- Timeline Items -->
+              <div id="work-history-list" data-editable-list="work-history" class="relative border-l-2 border-slate-200 ml-3.5 space-y-7 pl-6">
+                
+                <!-- Role 1 -->
+                <div class="relative group">
+                  <span class="absolute -left-[31px] top-1 w-3.5 h-3.5 rounded-full bg-teal-600 ring-4 ring-white"></span>
+                  <div class="flex flex-wrap items-baseline justify-between gap-2">
+                    <h3 data-editable="job1-title" class="font-bold text-slate-900 text-base">Medical Claims Voice Agent</h3>
+                    <span data-editable="job1-date" class="px-2.5 py-0.5 rounded-full bg-teal-50 text-teal-800 border border-teal-200/80 text-xs font-semibold">12/2025 – 09/2026</span>
+                  </div>
+                  <p data-editable="job1-org" class="text-sm font-medium text-teal-700 mt-0.5">Global Clinical Services BPO</p>
+                  <ul class="text-sm text-slate-600 mt-2 space-y-1.5 list-disc list-inside leading-relaxed">
+                    <li data-editable="job1-b1">Monitored claims status to facilitate efficient resolution.</li>
+                    <li data-editable="job1-b2">Processed tasks including verifying insurance plan benefits, appeal status, reviewing appeal documents, prior authorization, proof of eligibility, and Explanation of Benefits (EOB).</li>
+                  </ul>
+                </div>
+
+                <!-- Role 2 -->
+                <div class="relative group">
+                  <span class="absolute -left-[31px] top-1 w-3.5 h-3.5 rounded-full bg-sky-600 ring-4 ring-white"></span>
+                  <div class="flex flex-wrap items-baseline justify-between gap-2">
+                    <h3 data-editable="job2-title" class="font-bold text-slate-900 text-base">Junior Accountant</h3>
+                    <span data-editable="job2-date" class="px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700 border border-slate-200 text-xs font-semibold">09/2025 – 11/2025</span>
+                  </div>
+                  <p data-editable="job2-org" class="text-sm font-medium text-slate-700 mt-0.5">SMS Professional</p>
+                  <ul class="text-sm text-slate-600 mt-2 space-y-1.5 list-disc list-inside leading-relaxed">
+                    <li data-editable="job2-b1">Tracked income and expenses to maintain accurate financial records.</li>
+                    <li data-editable="job2-b2">Assisted in manual BIR filing for tax compliance.</li>
+                    <li data-editable="job2-b3">Coordinated client meetings to discuss financial status and address concerns.</li>
+                  </ul>
+                </div>
+
+                <!-- Role 3 -->
+                <div class="relative group">
+                  <span class="absolute -left-[31px] top-1 w-3.5 h-3.5 rounded-full bg-slate-400 ring-4 ring-white"></span>
+                  <div class="flex flex-wrap items-baseline justify-between gap-2">
+                    <h3 data-editable="job3-title" class="font-bold text-slate-900 text-base">Medical Claims Voice Agent</h3>
+                    <span data-editable="job3-date" class="px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700 border border-slate-200 text-xs font-semibold">02/2025 – 08/2025</span>
+                  </div>
+                  <p data-editable="job3-org" class="text-sm font-medium text-slate-700 mt-0.5">Global Clinical Services BPO</p>
+                  <ul class="text-sm text-slate-600 mt-2 space-y-1.5 list-disc list-inside leading-relaxed">
+                    <li data-editable="job3-b1">Performed verification of insurance plan benefits, claims status, and appeal status.</li>
+                    <li data-editable="job3-b2">Reviewed appeal documents, checked proof of eligibility, and processed prior authorizations and Explanation of Benefits (EOB).</li>
+                  </ul>
+                </div>
+
+                <!-- Role 4 -->
+                <div class="relative group">
+                  <span class="absolute -left-[31px] top-1 w-3.5 h-3.5 rounded-full bg-slate-400 ring-4 ring-white"></span>
+                  <div class="flex flex-wrap items-baseline justify-between gap-2">
+                    <h3 data-editable="job4-title" class="font-bold text-slate-900 text-base">Accounting Staff - Internship</h3>
+                    <span data-editable="job4-date" class="px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700 border border-slate-200 text-xs font-semibold">02/2025 – 05/2025</span>
+                  </div>
+                  <p data-editable="job4-org" class="text-sm font-medium text-slate-700 mt-0.5">Global Clinical Services BPO</p>
+                  <ul class="text-sm text-slate-600 mt-2 space-y-1.5 list-disc list-inside leading-relaxed">
+                    <li data-editable="job4-b1">Recorded monthly journal entries for accurate financial tracking.</li>
+                    <li data-editable="job4-b2">Prepared 1601C and 1601E summaries for compliance reporting and Form 2307 to facilitate compliance with withholding tax obligations.</li>
+                    <li data-editable="job4-b3">Executed remittance recording to maintain financial accuracy and generated government remittances reports.</li>
+                    <li data-editable="job4-b4">Prepared check vouchers for timely payment processing and timesheets to ensure correct employee compensation.</li>
+                  </ul>
+                </div>
+
+                <!-- Role 5 -->
+                <div class="relative group">
+                  <span class="absolute -left-[31px] top-1 w-3.5 h-3.5 rounded-full bg-slate-300 ring-4 ring-white"></span>
+                  <div class="flex flex-wrap items-baseline justify-between gap-2">
+                    <h3 data-editable="job5-title" class="font-bold text-slate-900 text-base">Medical Claims Voice Agent</h3>
+                    <span data-editable="job5-date" class="px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700 border border-slate-200 text-xs font-semibold">12/2022 – 02/2025</span>
+                  </div>
+                  <p data-editable="job5-org" class="text-sm font-medium text-slate-700 mt-0.5">USHealthmark Global Corp.</p>
+                  <ul class="text-sm text-slate-600 mt-2 space-y-1.5 list-disc list-inside leading-relaxed">
+                    <li data-editable="job5-b1">Managed benefit verifications, claims status inquiries, and appeal statuses.</li>
+                    <li data-editable="job5-b2">Responsible for reviewing appeal documents, prior authorization, proof of eligibility, and Explanation of Benefits (EOB).</li>
+                  </ul>
+                </div>
+
+              </div>
+            </div>
+
+            <!-- Education Card -->
+            <div class="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 shadow-sm">
+              <div class="flex items-center gap-2.5 mb-5">
+                <div class="w-8 h-8 rounded-lg bg-sky-50 text-sky-700 flex items-center justify-center">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path d="M12 14l9-5-9-5-9 5 9 5z" />
+                    <path d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z" />
+                  </svg>
+                </div>
+                <h2 class="text-xl font-bold text-slate-900">Education</h2>
+              </div>
+              <div class="space-y-4">
+                <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/80">
+                  <div class="flex flex-wrap items-baseline justify-between gap-2">
+                    <h3 class="font-bold text-slate-900 text-base">Bachelor of Science in Accounting Information System</h3>
+                    <span class="text-xs font-semibold text-teal-700 bg-teal-50 px-2.5 py-0.5 rounded-full border border-teal-200/70">2019 – 2025</span>
+                  </div>
+                  <p class="text-sm font-medium text-slate-700 mt-1">City College of Angeles (CCA)</p>
+                </div>
+
+                <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/80">
+                  <div class="flex flex-wrap items-baseline justify-between gap-2">
+                    <h3 class="font-bold text-slate-900 text-base">Technical Vocational Livelihood</h3>
+                    <span class="text-xs font-semibold text-slate-600 bg-white px-2.5 py-0.5 rounded-full border border-slate-200">2017 – 2019</span>
+                  </div>
+                  <p class="text-sm font-medium text-slate-700 mt-1">Bonifacio V. Romero Senior High School</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Activities & Honors Card -->
+            <div class="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 shadow-sm">
+              <div class="flex items-center gap-2.5 mb-5">
+                <div class="w-8 h-8 rounded-lg bg-teal-50 text-teal-700 flex items-center justify-center">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" />
+                  </svg>
+                </div>
+                <h2 class="text-xl font-bold text-slate-900">Activities &amp; Honors</h2>
+              </div>
+              <ul class="space-y-3 text-sm text-slate-700">
+                <li class="flex items-start justify-between gap-3 p-3 rounded-xl bg-slate-50 border border-slate-200/70">
+                  <span class="font-medium text-slate-800">Member, Junior Philippine Institute of Chartered Accountants (JPICA)</span>
+                  <span class="text-xs font-semibold text-slate-500 shrink-0">01/2024 – 12/2025</span>
+                </li>
+                <li class="flex items-start justify-between gap-3 p-3 rounded-xl bg-slate-50 border border-slate-200/70">
+                  <span class="font-medium text-slate-800">Member, Junior Philippine Institute of Accountants - CCA</span>
+                  <span class="text-xs font-semibold text-slate-500 shrink-0">01/2019 – 12/2022</span>
+                </li>
+                <li class="flex items-start justify-between gap-3 p-3 rounded-xl bg-slate-50 border border-slate-200/70">
+                  <span class="font-medium text-slate-800">Representative (Non-Acads), Regional Mid Year Convention</span>
+                </li>
+                <li class="flex items-start justify-between gap-3 p-3 rounded-xl bg-slate-50 border border-slate-200/70">
+                  <span class="font-medium text-slate-800">Representative for Declamation in Batangas</span>
+                  <span class="text-xs font-semibold text-slate-500 shrink-0">2019</span>
+                </li>
+              </ul>
+            </div>
+
+          </div>
+
+          <!-- Right 5 Cols: Training & Core Skills -->
+          <div class="lg:col-span-5 space-y-8">
+            
+            <!-- Training Card -->
+            <div class="bg-white border border-slate-200 rounded-2xl p-6 sm:p-7 shadow-sm">
+              <div class="flex items-center justify-between mb-5">
+                <div class="flex items-center gap-2.5">
+                  <div class="w-8 h-8 rounded-lg bg-amber-50 text-amber-700 flex items-center justify-center">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z" />
+                    </svg>
+                  </div>
+                  <h2 class="text-xl font-bold text-slate-900">Training &amp; Certificates</h2>
+                </div>
+                <span class="text-xs font-semibold text-slate-500">01/2025 – 12/2026</span>
+              </div>
+
+              <ul class="space-y-3">
+                <li class="p-3.5 rounded-xl bg-teal-50/50 border border-teal-200/70">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="text-sm font-bold text-slate-900">Medical / Healthcare Virtual Assistant Training</span>
+                    <span class="text-[11px] font-semibold text-teal-800">12/08/2026</span>
+                  </div>
+                  <p class="text-xs text-slate-600 mt-1">Renaissance VA &bull; Issued by Rene Jr Enoveso &bull; ID: RVA-L7JWVAUF</p>
+                </li>
+                <li class="p-3.5 rounded-xl bg-teal-50/50 border border-teal-200/70">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="text-sm font-bold text-slate-900">Virtual Assistant Professional Training</span>
+                    <span class="text-[11px] font-semibold text-teal-800">12/08/2026</span>
+                  </div>
+                  <p class="text-xs text-slate-600 mt-1">Renaissance VA &bull; Issued by Rene Jr Enoveso &bull; ID: RVA-86DQPHER</p>
+                </li>
+                <li class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/70">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="text-sm font-bold text-slate-900">Basic Practice Set</span>
+                    <span class="text-[11px] font-semibold text-teal-700">01/2025</span>
+                  </div>
+                  <p class="text-xs text-slate-600 mt-1">Focused on recording and reporting financial transactions.</p>
+                </li>
+                <li class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/70">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="text-sm font-bold text-slate-900">Xero Accounting Software</span>
+                    <span class="text-[11px] font-semibold text-teal-700">01/2025</span>
+                  </div>
+                  <p class="text-xs text-slate-600 mt-1">Managed all financial information, including invoices, bills, bank transactions, and contacts in one place.</p>
+                </li>
+                <li class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/70">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="text-sm font-bold text-slate-900">Manual BIR Forms</span>
+                    <span class="text-[11px] font-semibold text-teal-700">01/2025</span>
+                  </div>
+                  <p class="text-xs text-slate-600 mt-1">Preparation and filing of manual BIR tax forms.</p>
+                </li>
+              </ul>
+            </div>
+
+            <!-- Certificates Gallery Card -->
+            <div class="bg-white border border-slate-200 rounded-2xl p-6 sm:p-7 shadow-sm">
+              <div class="flex items-center justify-between mb-4">
+                <div>
+                  <h2 class="text-xl font-bold text-slate-900">Certificates of Completion</h2>
+                  <p class="text-xs text-slate-500 mt-0.5">Click any certificate to view full size &amp; verification details</p>
+                </div>
+                <span class="text-xs font-semibold text-teal-700 bg-teal-50 px-2.5 py-1 rounded-full border border-teal-200/80">2 Verified</span>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <!-- Certificate 1 -->
+                <button
+                  type="button"
+                  onclick="openCertificateModal('image_1be59b.png', 'Medical / Healthcare Virtual Assistant Training', 'Issued December 8, 2026 by Rene Jr Enoveso, Founder and CEO of Renaissance VA • Verification Code: RVA-L7JWVAUF')"
+                  class="group text-left rounded-xl border border-slate-200 bg-slate-50 hover:border-teal-400 hover:shadow-md transition-all overflow-hidden focus:outline-none focus:ring-2 focus:ring-teal-600/30"
+                >
+                  <div class="aspect-[4/3] w-full bg-slate-950 overflow-hidden relative">
+                    <img
+                      src="image_1be59b.png"
+                      alt="Certificate of Completion — Medical / Healthcare Virtual Assistant Training — Niel Dizon Caparas"
+                      class="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-300"
+                    />
+                  </div>
+                  <div class="p-3.5">
+                    <p class="text-xs font-bold text-slate-900 group-hover:text-teal-700 transition-colors">Medical / Healthcare Virtual Assistant</p>
+                    <p class="text-[11px] text-slate-500 mt-0.5">Renaissance VA &bull; Dec 8, 2026</p>
+                    <p class="text-[11px] font-medium text-teal-800 mt-1">Code: RVA-L7JWVAUF</p>
+                  </div>
+                </button>
+
+                <!-- Certificate 2 -->
+                <button
+                  type="button"
+                  onclick="openCertificateModal('image_1be863.png', 'Virtual Assistant Professional Training', 'Issued December 8, 2026 by Rene Jr Enoveso, Founder and CEO of Renaissance VA • Verification Code: RVA-86DQPHER')"
+                  class="group text-left rounded-xl border border-slate-200 bg-slate-50 hover:border-teal-400 hover:shadow-md transition-all overflow-hidden focus:outline-none focus:ring-2 focus:ring-teal-600/30"
+                >
+                  <div class="aspect-[4/3] w-full bg-slate-950 overflow-hidden relative">
+                    <img
+                      src="image_1be863.png"
+                      alt="Certificate of Completion — Virtual Assistant Professional Training — Niel Dizon Caparas"
+                      class="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-300"
+                    />
+                  </div>
+                  <div class="p-3.5">
+                    <p class="text-xs font-bold text-slate-900 group-hover:text-teal-700 transition-colors">Virtual Assistant Professional Training</p>
+                    <p class="text-[11px] text-slate-500 mt-0.5">Renaissance VA &bull; Dec 8, 2026</p>
+                    <p class="text-[11px] font-medium text-teal-800 mt-1">Code: RVA-86DQPHER</p>
+                  </div>
+                </button>
+              </div>
+            </div>
+
+            <!-- Core Skills Card -->
+            <div class="bg-white border border-slate-200 rounded-2xl p-6 sm:p-7 shadow-sm">
+              <div class="flex items-center justify-between mb-4">
+                <h2 class="text-xl font-bold text-slate-900">Core Skills &amp; Platforms</h2>
+                <span id="skills-count-label" class="text-xs text-slate-400 font-medium">17 Competencies</span>
+              </div>
+
+              <!-- Add New Skill Input (Visible in Edit Mode) -->
+              <div class="edit-only-block mb-4 p-3 rounded-xl bg-teal-50/70 border border-teal-200/80">
+                <div class="flex flex-col sm:flex-row gap-2">
+                  <input type="text" id="new-skill-input" placeholder="Add a new skill or software..." class="flex-grow px-3 py-1.5 rounded-lg bg-white border border-slate-300 text-xs text-slate-900 focus:outline-none focus:border-teal-600" />
+                  <select id="new-skill-cat" class="px-2.5 py-1.5 rounded-lg bg-white border border-slate-300 text-xs text-slate-700">
+                    <option value="claims">Healthcare Claims</option>
+                    <option value="accounting">Accounting &amp; Tax</option>
+                    <option value="software">Software &amp; Platforms</option>
+                  </select>
+                  <button type="button" onclick="addNewSkill()" class="px-3 py-1.5 rounded-lg bg-teal-700 text-white text-xs font-semibold hover:bg-teal-800">
+                    Add
+                  </button>
+                </div>
+              </div>
+
+              <!-- Interactive Skill Filter -->
+              <div class="flex flex-wrap gap-1.5 mb-5" role="group" aria-label="Filter skills">
+                <button onclick="filterSkills('all')" data-skill-filter="all" class="skill-filter-btn px-3 py-1 rounded-lg text-xs font-semibold bg-[#0F2942] text-white transition-colors">
+                  All
+                </button>
+                <button onclick="filterSkills('claims')" data-skill-filter="claims" class="skill-filter-btn px-3 py-1 rounded-lg text-xs font-medium bg-slate-100 text-slate-600 hover:bg-slate-200 transition-colors">
+                  Healthcare Claims
+                </button>
+                <button onclick="filterSkills('accounting')" data-skill-filter="accounting" class="skill-filter-btn px-3 py-1 rounded-lg text-xs font-medium bg-slate-100 text-slate-600 hover:bg-slate-200 transition-colors">
+                  Accounting &amp; Tax
+                </button>
+                <button onclick="filterSkills('software')" data-skill-filter="software" class="skill-filter-btn px-3 py-1 rounded-lg text-xs font-medium bg-slate-100 text-slate-600 hover:bg-slate-200 transition-colors">
+                  Software &amp; Platforms
+                </button>
+              </div>
+
+              <div id="skills-container" data-editable-list="skills" class="flex flex-wrap gap-2">
+                <!-- Healthcare Claims -->
+                <span data-category="claims" class="skill-badge inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-teal-50 text-teal-900 border border-teal-200/80 text-xs font-semibold"><span>Insurance Benefits Verification</span><button type="button" onclick="removeSkillBadge(this)" class="edit-only text-rose-600 hover:text-rose-800 font-bold ml-1" title="Remove">&times;</button></span>
+                <span data-category="claims" class="skill-badge inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-teal-50 text-teal-900 border border-teal-200/80 text-xs font-semibold"><span>Claims &amp; Appeal Monitoring</span><button type="button" onclick="removeSkillBadge(this)" class="edit-only text-rose-600 hover:text-rose-800 font-bold ml-1" title="Remove">&times;</button></span>
+                <span data-category="claims" class="skill-badge inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-teal-50 text-teal-900 border border-teal-200/80 text-xs font-semibold"><span>Prior Authorization</span><button type="button" onclick="removeSkillBadge(this)" class="edit-only text-rose-600 hover:text-rose-800 font-bold ml-1" title="Remove">&times;</button></span>
+                <span data-category="claims" class="skill-badge inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-teal-50 text-teal-900 border border-teal-200/80 text-xs font-semibold"><span>EOB Review</span><button type="button" onclick="removeSkillBadge(this)" class="edit-only text-rose-600 hover:text-rose-800 font-bold ml-1" title="Remove">&times;</button></span>
+                <span data-category="claims" class="skill-badge inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-teal-50 text-teal-900 border border-teal-200/80 text-xs font-semibold"><span>Proof of Eligibility</span><button type="button" onclick="removeSkillBadge(this)" class="edit-only text-rose-600 hover:text-rose-800 font-bold ml-1" title="Remove">&times;</button></span>
+
+                <!-- Accounting & Tax -->
+                <span data-category="accounting" class="skill-badge inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-sky-50 text-sky-900 border border-sky-200/80 text-xs font-semibold"><span>General Ledger Management</span><button type="button" onclick="removeSkillBadge(this)" class="edit-only text-rose-600 hover:text-rose-800 font-bold ml-1" title="Remove">&times;</button></span>
+                <span data-category="accounting" class="skill-badge inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-sky-50 text-sky-900 border border-sky-200/80 text-xs font-semibold"><span>Financial Statement Preparation</span><button type="button" onclick="removeSkillBadge(this)" class="edit-only text-rose-600 hover:text-rose-800 font-bold ml-1" title="Remove">&times;</button></span>
+                <span data-category="accounting" class="skill-badge inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-sky-50 text-sky-900 border border-sky-200/80 text-xs font-semibold"><span>BIR Document Preparation (1601C, 1601E, Form 2307)</span><button type="button" onclick="removeSkillBadge(this)" class="edit-only text-rose-600 hover:text-rose-800 font-bold ml-1" title="Remove">&times;</button></span>
+                <span data-category="accounting" class="skill-badge inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-sky-50 text-sky-900 border border-sky-200/80 text-xs font-semibold"><span>Practice Set Preparation</span><button type="button" onclick="removeSkillBadge(this)" class="edit-only text-rose-600 hover:text-rose-800 font-bold ml-1" title="Remove">&times;</button></span>
+
+                <!-- Software & Platforms -->
+                <span data-category="software accounting" class="skill-badge inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-sky-50 text-sky-900 border border-sky-200/80 text-xs font-semibold"><span>Xero Accounting Software</span><button type="button" onclick="removeSkillBadge(this)" class="edit-only text-rose-600 hover:text-rose-800 font-bold ml-1" title="Remove">&times;</button></span>
+                <span data-category="software claims" class="skill-badge inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-100 text-slate-800 border border-slate-200 text-xs font-semibold"><span>Salesforce</span><button type="button" onclick="removeSkillBadge(this)" class="edit-only text-rose-600 hover:text-rose-800 font-bold ml-1" title="Remove">&times;</button></span>
+                <span data-category="software claims" class="skill-badge inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-100 text-slate-800 border border-slate-200 text-xs font-semibold"><span>Genesys</span><button type="button" onclick="removeSkillBadge(this)" class="edit-only text-rose-600 hover:text-rose-800 font-bold ml-1" title="Remove">&times;</button></span>
+                <span data-category="software claims" class="skill-badge inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-100 text-slate-800 border border-slate-200 text-xs font-semibold"><span>EzCap</span><button type="button" onclick="removeSkillBadge(this)" class="edit-only text-rose-600 hover:text-rose-800 font-bold ml-1" title="Remove">&times;</button></span>
+                <span data-category="software claims" class="skill-badge inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-100 text-slate-800 border border-slate-200 text-xs font-semibold"><span>Quickcap</span><button type="button" onclick="removeSkillBadge(this)" class="edit-only text-rose-600 hover:text-rose-800 font-bold ml-1" title="Remove">&times;</button></span>
+                <span data-category="software" class="skill-badge inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-100 text-slate-800 border border-slate-200 text-xs font-semibold"><span>Microsoft Office</span><button type="button" onclick="removeSkillBadge(this)" class="edit-only text-rose-600 hover:text-rose-800 font-bold ml-1" title="Remove">&times;</button></span>
+                <span data-category="software" class="skill-badge inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-100 text-slate-800 border border-slate-200 text-xs font-semibold"><span>Microsoft Teams</span><button type="button" onclick="removeSkillBadge(this)" class="edit-only text-rose-600 hover:text-rose-800 font-bold ml-1" title="Remove">&times;</button></span>
+                <span data-category="software claims accounting" class="skill-badge inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-100 text-slate-800 border border-slate-200 text-xs font-semibold"><span>Client Communication</span><button type="button" onclick="removeSkillBadge(this)" class="edit-only text-rose-600 hover:text-rose-800 font-bold ml-1" title="Remove">&times;</button></span>
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ========================================================= -->
+    <!-- 5. CONTACT PAGE VIEW                                      -->
+    <!-- ========================================================= -->
+    <section id="view-contact" class="page-view">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+        
+        <!-- Page Header -->
+        <div class="max-w-2xl mb-10">
+          <span class="inline-block text-xs font-semibold uppercase tracking-wider text-teal-700 mb-2">Get in Touch</span>
+          <h1 data-editable="contact-heading" class="text-3xl sm:text-4xl font-bold text-[#0F2942] tracking-tight">Contact</h1>
+          <p data-editable="contact-subtitle" class="text-slate-600 mt-2 text-base">
+            Reach out directly via email or phone, or send a quick message below regarding remote roles or administrative support.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          
+          <!-- Left 5 Cols: Direct Contact Info -->
+          <div class="lg:col-span-5 space-y-5">
+            <div class="bg-white border border-slate-200 rounded-2xl p-6 sm:p-7 shadow-sm space-y-5">
+              <h2 class="text-lg font-bold text-slate-900">Direct Contact Details</h2>
+
+              <!-- Email -->
+              <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/80 flex items-center justify-between gap-3">
+                <div class="min-w-0">
+                  <span class="block text-xs font-medium text-slate-500">Email Address</span>
+                  <a href="mailto:dizonniel05@gmail.com" data-editable="contact-email" class="block text-sm font-semibold text-slate-900 hover:text-teal-700 truncate mt-0.5">
+                    dizonniel05@gmail.com
+                  </a>
+                </div>
+                <button onclick="copyText(document.querySelector('[data-editable=\'contact-email\']').textContent.trim(), 'Email copied to clipboard')" class="p-2 rounded-lg bg-white border border-slate-200 text-slate-600 hover:text-teal-700 hover:border-teal-300 transition-colors shrink-0" title="Copy Email">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                  </svg>
+                </button>
+              </div>
+
+              <!-- Phone -->
+              <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/80 flex items-center justify-between gap-3">
+                <div class="min-w-0">
+                  <span class="block text-xs font-medium text-slate-500">Phone / Mobile</span>
+                  <a href="tel:+639657436361" data-editable="contact-phone" class="block text-sm font-semibold text-slate-900 hover:text-teal-700 truncate mt-0.5">
+                    +63965 743 6361
+                  </a>
+                </div>
+                <button onclick="copyText(document.querySelector('[data-editable=\'contact-phone\']').textContent.trim(), 'Phone number copied to clipboard')" class="p-2 rounded-lg bg-white border border-slate-200 text-slate-600 hover:text-teal-700 hover:border-teal-300 transition-colors shrink-0" title="Copy Phone">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                  </svg>
+                </button>
+              </div>
+
+              <!-- Location -->
+              <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/80 flex items-start gap-3">
+                <div class="w-8 h-8 rounded-lg bg-teal-100/70 text-teal-800 flex items-center justify-center shrink-0 mt-0.5">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                  </svg>
+                </div>
+                <div>
+                  <span class="block text-xs font-medium text-slate-500">Location</span>
+                  <span data-editable="contact-location" class="block text-sm font-semibold text-slate-900 mt-0.5">Angeles City, Pampanga, Philippines</span>
+                  <span class="block text-xs text-slate-500 mt-1">Available for remote collaboration across time zones.</span>
+                </div>
+              </div>
+
+              <!-- References -->
+              <div class="pt-3 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
+                <span>Professional References</span>
+                <span class="font-semibold text-slate-700">Available upon request</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right 7 Cols: Simple Contact Form -->
+          <div class="lg:col-span-7">
+            <div class="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 shadow-sm">
+              <h2 class="text-lg font-bold text-slate-900 mb-1">Send a Message</h2>
+              <p class="text-xs sm:text-sm text-slate-500 mb-6">Fill out the form below and I will respond promptly.</p>
+
+              <form id="contact-form" onsubmit="handleContactSubmit(event)" class="space-y-4" novalidate>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label for="contact-name" class="block text-xs font-semibold text-slate-700 mb-1.5">Your Name <span class="text-rose-500">*</span></label>
+                    <input type="text" id="contact-name" name="name" required placeholder="Jane Doe" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-900 placeholder:text-slate-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-teal-600/20 focus:border-teal-600 transition-all" />
+                  </div>
+                  <div>
+                    <label for="contact-email" class="block text-xs font-semibold text-slate-700 mb-1.5">Email Address <span class="text-rose-500">*</span></label>
+                    <input type="email" id="contact-email" name="email" required placeholder="jane@company.com" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-900 placeholder:text-slate-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-teal-600/20 focus:border-teal-600 transition-all" />
+                  </div>
+                </div>
+
+                <div>
+                  <label for="contact-subject" class="block text-xs font-semibold text-slate-700 mb-1.5">Area of Support</label>
+                  <select id="contact-subject" name="subject" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-teal-600/20 focus:border-teal-600 transition-all">
+                    <option value="Medical Claims Admin">Medical Claims Admin</option>
+                    <option value="Accounting & Financial Admin">Accounting &amp; Financial Admin</option>
+                    <option value="General Admin">General Admin</option>
+                    <option value="Remote Role Opportunity">Remote Role Opportunity</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label for="contact-message" class="block text-xs font-semibold text-slate-700 mb-1.5">Message <span class="text-rose-500">*</span></label>
+                  <textarea id="contact-message" name="message" rows="4" required placeholder="Tell me briefly about your team, workflow, or administrative needs..." class="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-900 placeholder:text-slate-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-teal-600/20 focus:border-teal-600 transition-all resize-y"></textarea>
+                </div>
+
+                <div class="pt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                  <button type="submit" class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-slate-900 text-white text-sm font-semibold hover:bg-slate-800 active:scale-[0.99] transition-all">
+                    Send Message
+                    <svg class="w-4 h-4 text-teal-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                    </svg>
+                  </button>
+
+                  <a href="mailto:dizonniel05@gmail.com" class="text-xs font-medium text-slate-500 hover:text-teal-700 transition-colors">
+                    Or open directly in your email app &rarr;
+                  </a>
+                </div>
+              </form>
+
+              <!-- Form Confirmation Banner (Hidden by default) -->
+              <div id="contact-success" class="hidden mt-5 p-4 rounded-xl bg-teal-50 border border-teal-200 text-teal-900">
+                <div class="flex items-start gap-3">
+                  <svg class="w-5 h-5 text-teal-700 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                  </svg>
+                  <div class="text-sm">
+                    <p class="font-bold">Thank you for reaching out!</p>
+                    <p class="text-teal-800 mt-0.5">Your message has been prepared for <strong>dizonniel05@gmail.com</strong>. You can also launch your email client directly with one click below.</p>
+                    <div class="mt-3 flex flex-wrap gap-2">
+                      <a id="direct-mailto-btn" href="mailto:dizonniel05@gmail.com" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-teal-700 text-white text-xs font-semibold hover:bg-teal-800 transition-colors">
+                        Send via Email App
+                      </a>
+                      <button type="button" onclick="resetContactForm()" class="px-3.5 py-1.5 rounded-lg bg-white border border-teal-200 text-teal-800 text-xs font-semibold hover:bg-teal-100/60 transition-colors">
+                        Send Another Message
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-white border-t border-slate-200 mt-auto">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+        <div>
+          <p class="font-display font-bold text-slate-900 text-sm">Niel Dizon Caparas</p>
+          <p class="text-xs text-slate-500 mt-0.5">Medical Claims Specialist &amp; Accounting Professional • Angeles City, Pampanga, Philippines</p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-4 text-xs font-medium text-slate-600">
+          <button onclick="navigateTo('home')" class="hover:text-slate-900">Home</button>
+          <button onclick="navigateTo('about')" class="hover:text-slate-900">About Me</button>
+          <button onclick="navigateTo('services')" class="hover:text-slate-900">Services</button>
+          <button onclick="navigateTo('credentials')" class="hover:text-slate-900">Credentials</button>
+          <button onclick="navigateTo('contact')" class="hover:text-slate-900">Contact</button>
+        </div>
+      </div>
+      <div class="mt-6 pt-6 border-t border-slate-100 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-400">
+        <p>&copy; <span id="current-year"></span> Niel Dizon Caparas. All rights reserved.</p>
+        <p>dizonniel05@gmail.com &bull; +63965 743 6361</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========================================================= -->
+  <!-- RESUME PREVIEW & DOWNLOAD MODAL                           -->
+  <!-- ========================================================= -->
+  <div id="resume-modal" class="hidden fixed inset-0 z-50 overflow-y-auto bg-slate-900/60 backdrop-blur-sm p-4 sm:p-6 flex items-center justify-center" role="dialog" aria-modal="true" aria-labelledby="resume-modal-title">
+    <div class="bg-white rounded-2xl max-w-3xl w-full shadow-2xl border border-slate-200 overflow-hidden my-auto">
+      
+      <!-- Modal Action Header -->
+      <div class="bg-slate-900 text-white px-5 py-4 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5">
+          <span class="w-2.5 h-2.5 rounded-full bg-teal-400"></span>
+          <h3 id="resume-modal-title" class="font-display font-semibold text-sm sm:text-base">Curriculum Vitae — Niel Dizon Caparas</h3>
+        </div>
+        <div class="flex items-center gap-2">
+          <button onclick="downloadResumeFile()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-teal-600 hover:bg-teal-500 text-white text-xs font-semibold transition-colors">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+            </svg>
+            Download File
+          </button>
+          <button onclick="window.print()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold border border-slate-700 transition-colors">
+            Print / Save PDF
+          </button>
+          <button onclick="closeResumeModal()" aria-label="Close Resume Modal" class="p-2 rounded-xl text-slate-400 hover:text-white hover:bg-slate-800 transition-colors">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Printable Resume Content -->
+      <div id="resume-printable-area" class="p-6 sm:p-10 bg-white text-slate-900 max-h-[78vh] overflow-y-auto space-y-5">
+        <div class="border-b-2 border-slate-900 pb-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="flex items-center gap-4">
+            <div class="w-16 h-16 rounded-xl overflow-hidden bg-slate-50 border border-slate-200 shrink-0">
+              <img
+                src="image_2.jpeg"
+                alt="Niel Dizon Caparas"
+                class="w-full h-full object-cover object-top"
+                onerror="if(!this.dataset.fallback){this.dataset.fallback='1';this.src='image.jpeg';}else{this.style.display='none';this.nextElementSibling.style.display='flex';}"
+              />
+              <div class="hidden w-full h-full bg-slate-900 text-white items-center justify-center font-display font-bold text-base">
+                NDC
+              </div>
+            </div>
+            <div>
+              <h1 class="text-2xl font-bold tracking-tight text-slate-900">NIEL DIZON CAPARAS</h1>
+              <p class="text-sm font-semibold text-teal-700">MEDICAL CLAIMS SPECIALIST &amp; ACCOUNTING PROFESSIONAL</p>
+            </div>
+          </div>
+          <div class="text-xs text-slate-600 sm:text-right space-y-0.5">
+            <p>Angeles City, Pampanga, Philippines</p>
+            <p>dizonniel05@gmail.com | +63965 743 6361</p>
+          </div>
+        </div>
+
+        <div>
+          <h2 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-1">Professional Summary</h2>
+          <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+            Detail-oriented Medical Claims Specialist and Accounting Professional, skilled in medical claims investigation, benefits verification, and financial compliance reporting. Demonstrates a proven ability to improve processing efficiency and reduce turnaround timeframes through strong analytical capabilities and effective communication with stakeholders.
+          </p>
+        </div>
+
+        <div>
+          <h2 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">Professional Experience</h2>
+          <div class="space-y-3 text-xs sm:text-sm">
+            <div>
+              <div class="flex justify-between font-bold text-slate-900">
+                <span>Medical Claims Voice Agent — <span class="font-medium text-slate-700">Global Clinical Services BPO</span></span>
+                <span class="text-xs font-semibold text-slate-600">12/2025 – 09/2026</span>
+              </div>
+              <ul class="list-disc list-inside text-slate-600 mt-0.5 space-y-0.5">
+                <li>Monitored claims status to facilitate efficient resolution.</li>
+                <li>Processed tasks including verifying insurance plan benefits, appeal status, reviewing appeal documents, prior authorization, proof of eligibility, and Explanation of Benefits (EOB).</li>
+              </ul>
+            </div>
+
+            <div>
+              <div class="flex justify-between font-bold text-slate-900">
+                <span>Junior Accountant — <span class="font-medium text-slate-700">SMS Professional</span></span>
+                <span class="text-xs font-semibold text-slate-600">09/2025 – 11/2025</span>
+              </div>
+              <ul class="list-disc list-inside text-slate-600 mt-0.5 space-y-0.5">
+                <li>Tracked income and expenses to maintain accurate financial records.</li>
+                <li>Assisted in manual BIR filing for tax compliance.</li>
+                <li>Coordinated client meetings to discuss financial status and address concerns.</li>
+              </ul>
+            </div>
+
+            <div>
+              <div class="flex justify-between font-bold text-slate-900">
+                <span>Medical Claims Voice Agent — <span class="font-medium text-slate-700">Global Clinical Services BPO</span></span>
+                <span class="text-xs font-semibold text-slate-600">02/2025 – 08/2025</span>
+              </div>
+              <ul class="list-disc list-inside text-slate-600 mt-0.5 space-y-0.5">
+                <li>Performed verification of insurance plan benefits, claims status, and appeal status.</li>
+                <li>Reviewed appeal documents, checked proof of eligibility, and processed prior authorizations and Explanation of Benefits (EOB).</li>
+              </ul>
+            </div>
+
+            <div>
+              <div class="flex justify-between font-bold text-slate-900">
+                <span>Accounting Staff - Internship — <span class="font-medium text-slate-700">Global Clinical Services BPO</span></span>
+                <span class="text-xs font-semibold text-slate-600">02/2025 – 05/2025</span>
+              </div>
+              <ul class="list-disc list-inside text-slate-600 mt-0.5 space-y-0.5">
+                <li>Recorded monthly journal entries for accurate financial tracking.</li>
+                <li>Prepared 1601C and 1601E summaries for compliance reporting and Form 2307 to facilitate compliance with withholding tax obligations.</li>
+                <li>Executed remittance recording to maintain financial accuracy and generated government remittances reports.</li>
+                <li>Prepared check vouchers for timely payment processing and timesheets to ensure correct employee compensation.</li>
+              </ul>
+            </div>
+
+            <div>
+              <div class="flex justify-between font-bold text-slate-900">
+                <span>Medical Claims Voice Agent — <span class="font-medium text-slate-700">USHealthmark Global Corp.</span></span>
+                <span class="text-xs font-semibold text-slate-600">12/2022 – 02/2025</span>
+              </div>
+              <ul class="list-disc list-inside text-slate-600 mt-0.5 space-y-0.5">
+                <li>Managed benefit verifications, claims status inquiries, and appeal statuses.</li>
+                <li>Responsible for reviewing appeal documents, prior authorization, proof of eligibility, and Explanation of Benefits (EOB).</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+          <div>
+            <h2 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Education</h2>
+            <p class="text-xs sm:text-sm font-bold text-slate-900">Bachelor of Science in Accounting Information System (2019–2025)</p>
+            <p class="text-xs text-slate-600">City College of Angeles (CCA)</p>
+            <p class="text-xs sm:text-sm font-bold text-slate-900 mt-2">Technical Vocational Livelihood (2017–2019)</p>
+            <h2 class="text-xs font-bold uppercase tracking-wider text-slate-500 mt-4 mb-1.5">Training &amp; Certificates</h2>
+            <ul class="text-xs text-slate-700 list-disc list-inside space-y-0.5">
+              <li><strong>Medical / Healthcare Virtual Assistant Training</strong> — Renaissance VA (12/08/2026, ID: RVA-L7JWVAUF)</li>
+              <li><strong>Virtual Assistant Professional Training</strong> — Renaissance VA (12/08/2026, ID: RVA-86DQPHER)</li>
+              <li><strong>Basic Practice Set</strong> — Recording and reporting financial transactions (01/2025)</li>
+              <li><strong>Xero Accounting Software</strong> — Invoices, bills, bank transactions &amp; contacts (01/2025)</li>
+              <li><strong>Manual BIR Forms</strong> — Preparation and filing of manual BIR tax forms (01/2025)</li>
+            </ul>
+          </div>
+          <div>
+            <h2 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Skills &amp; Platforms</h2>
+            <p class="text-xs text-slate-700 leading-relaxed">
+              Verifying Insurance Benefits &amp; Proof of Eligibility, Claims Processing &amp; Claims Status Monitoring, Appeal Management &amp; Reviewing Documents, Prior Authorization, Explanation of Benefits (EOB), Xero Accounting Software, Practice Set Preparation, Manual BIR Forms Filing (1601C, 1601E, Form 2307), Financial Statement Preparation, General Ledger Management, Salesforce, Genesys, EzCap, Quickcap, Microsoft Office, Microsoft Teams
+            </p>
+
+            <h2 class="text-xs font-bold uppercase tracking-wider text-slate-500 mt-4 mb-1.5">Activities &amp; Honors</h2>
+            <ul class="text-xs text-slate-700 list-disc list-inside space-y-0.5">
+              <li>Member, JPICA (01/2024 – 12/2025)</li>
+              <li>Member, JPIA - CCA (01/2019 – 12/2022)</li>
+              <li>Representative (Non-Acads), Regional Mid Year Convention</li>
+              <li>Representative for Declamation in Batangas (2019)</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="pt-2 border-t border-slate-200 text-xs text-slate-500 flex justify-between">
+          <span><strong>References:</strong> Available upon request.</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Toast Notification Banner (Replaces alert) -->
+  <div id="toast-notification" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 pointer-events-none transition-all duration-300 bg-slate-900 text-white px-4 py-3 rounded-xl shadow-lg border border-slate-700 flex items-center gap-2.5 text-xs sm:text-sm font-medium">
+    <span class="w-2 h-2 rounded-full bg-teal-400"></span>
+    <span id="toast-message">Action completed</span>
+  </div>
+
+  <!-- Certificate Lightbox Modal -->
+  <div id="certificate-modal" class="hidden fixed inset-0 z-50 overflow-y-auto bg-slate-950/75 backdrop-blur-sm p-4 sm:p-6 flex items-center justify-center" role="dialog" aria-modal="true" aria-labelledby="certificate-modal-title">
+    <div class="bg-white rounded-2xl max-w-3xl w-full shadow-2xl border border-slate-200 overflow-hidden my-auto">
+      <div class="bg-slate-900 text-white px-5 py-4 flex items-center justify-between gap-3">
+        <div>
+          <h3 id="certificate-modal-title" class="font-display font-semibold text-sm sm:text-base">Certificate of Completion</h3>
+          <p id="certificate-modal-meta" class="text-xs text-slate-300 mt-0.5"></p>
+        </div>
+        <button type="button" onclick="closeCertificateModal()" aria-label="Close Certificate Preview" class="p-2 rounded-xl text-slate-400 hover:text-white hover:bg-slate-800 transition-colors">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <div class="p-4 sm:p-6 bg-slate-950 flex items-center justify-center">
+        <img id="certificate-modal-img" src="" alt="Certificate Preview" class="max-h-[72vh] w-auto max-w-full rounded-xl shadow-lg object-contain" />
+      </div>
+    </div>
+  </div>
+
+  <!-- Application JavaScript -->
+  <script>
+    // Set current year in footer
+    document.getElementById('current-year').textContent = new Date().getFullYear();
+
+    // Multi-page Navigation Handler
+    const validPages = ['home', 'about', 'services', 'credentials', 'contact'];
+
+    function navigateTo(pageId, updateHash = true) {
+      if (!validPages.includes(pageId)) pageId = 'home';
+
+      // Hide all views and show target view
+      document.querySelectorAll('.page-view').forEach(section => {
+        section.classList.remove('active');
+      });
+      const targetView = document.getElementById(`view-${pageId}`);
+      if (targetView) {
+        targetView.classList.add('active');
+      }
+
+      // Update Desktop Nav active states
+      document.querySelectorAll('.nav-link').forEach(btn => {
+        const isTarget = btn.getAttribute('data-nav') === pageId;
+        if (isTarget) {
+          btn.classList.add('text-slate-900', 'bg-slate-100');
+          btn.classList.remove('text-slate-600');
+        } else {
+          btn.classList.remove('text-slate-900', 'bg-slate-100');
+          btn.classList.add('text-slate-600');
+        }
+      });
+
+      // Update Mobile Nav active states
+      document.querySelectorAll('.mobile-nav-link').forEach(btn => {
+        const isTarget = btn.getAttribute('data-nav-mobile') === pageId;
+        if (isTarget) {
+          btn.classList.add('bg-slate-100', 'text-slate-900', 'font-semibold');
+          btn.classList.remove('text-slate-600', 'font-medium');
+        } else {
+          btn.classList.remove('bg-slate-100', 'text-slate-900', 'font-semibold');
+          btn.classList.add('text-slate-600', 'font-medium');
+        }
+      });
+
+      // Sync URL hash without page jump
+      if (updateHash) {
+        try {
+          history.replaceState(null, '', `#${pageId}`);
+        } catch (e) {
+          // Ignore if sandboxed history restricts replaceState
+        }
+      }
+
+      // Smooth scroll to top of page
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Mobile Menu Toggle
+    function toggleMobileMenu(forceState) {
+      const menu = document.getElementById('mobile-menu');
+      const iconOpen = document.getElementById('menu-icon-open');
+      const iconClose = document.getElementById('menu-icon-close');
+      const btn = document.getElementById('mobile-menu-btn');
+
+      const shouldOpen = typeof forceState === 'boolean' ? forceState : menu.classList.contains('hidden');
+
+      if (shouldOpen) {
+        menu.classList.remove('hidden');
+        iconOpen.classList.add('hidden');
+        iconClose.classList.remove('hidden');
+        btn.setAttribute('aria-expanded', 'true');
+      } else {
+        menu.classList.add('hidden');
+        iconOpen.classList.remove('hidden');
+        iconClose.classList.add('hidden');
+        btn.setAttribute('aria-expanded', 'false');
+      }
+    }
+
+    // Pre-select a service and navigate to Contact
+    function selectServiceAndContact(serviceName) {
+      navigateTo('contact');
+      const selectEl = document.getElementById('contact-subject');
+      if (selectEl) {
+        selectEl.value = serviceName;
+      }
+    }
+
+    // Interactive Skill Filter on Credentials Page
+    function filterSkills(category) {
+      document.querySelectorAll('.skill-filter-btn').forEach(btn => {
+        const isMatch = btn.getAttribute('data-skill-filter') === category;
+        if (isMatch) {
+          btn.classList.add('bg-slate-900', 'text-white', 'font-semibold');
+          btn.classList.remove('bg-slate-100', 'text-slate-600', 'font-medium');
+        } else {
+          btn.classList.remove('bg-slate-900', 'text-white', 'font-semibold');
+          btn.classList.add('bg-slate-100', 'text-slate-600', 'font-medium');
+        }
+      });
+
+      document.querySelectorAll('.skill-badge').forEach(badge => {
+        const categories = badge.getAttribute('data-category') || '';
+        if (category === 'all' || categories.includes(category)) {
+          badge.classList.remove('hidden');
+        } else {
+          badge.classList.add('hidden');
+        }
+      });
+    }
+
+    // Copy to Clipboard Helper (iFrame-safe fallback included)
+    function copyText(text, successMsg) {
+      try {
+        const tempInput = document.createElement('textarea');
+        tempInput.value = text;
+        tempInput.style.position = 'fixed';
+        tempInput.style.opacity = '0';
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        document.execCommand('copy');
+        document.body.removeChild(tempInput);
+        showToast(successMsg || 'Copied to clipboard');
+      } catch (err) {
+        showToast('Could not copy automatically');
+      }
+    }
+
+    // Toast Notification
+    let toastTimer = null;
+    function showToast(message) {
+      const toast = document.getElementById('toast-notification');
+      const toastMsg = document.getElementById('toast-message');
+      toastMsg.textContent = message;
+
+      toast.classList.remove('translate-y-20', 'opacity-0');
+      toast.classList.add('translate-y-0', 'opacity-100');
+
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('translate-y-20', 'opacity-0');
+        toast.classList.remove('translate-y-0', 'opacity-100');
+      }, 3000);
+    }
+
+    // Contact Form Submission Handler
+    function handleContactSubmit(event) {
+      event.preventDefault();
+      const nameInput = document.getElementById('contact-name');
+      const emailInput = document.getElementById('contact-email');
+      const subjectInput = document.getElementById('contact-subject');
+      const messageInput = document.getElementById('contact-message');
+
+      const name = nameInput.value.trim();
+      const email = emailInput.value.trim();
+      const subject = subjectInput.value;
+      const message = messageInput.value.trim();
+
+      if (!name || !email || !message) {
+        showToast('Please complete all required fields.');
+        return;
+      }
+
+      // Build mailto link with user input
+      const mailSubject = encodeURIComponent(`Portfolio Inquiry: ${subject} — from ${name}`);
+      const mailBody = encodeURIComponent(`Name: ${name}\nEmail: ${email}\nInquiry Type: ${subject}\n\nMessage:\n${message}`);
+      const mailtoLink = document.getElementById('direct-mailto-btn');
+      if (mailtoLink) {
+        mailtoLink.href = `mailto:dizonniel05@gmail.com?subject=${mailSubject}&body=${mailBody}`;
+      }
+
+      document.getElementById('contact-form').classList.add('hidden');
+      document.getElementById('contact-success').classList.remove('hidden');
+      showToast('Message ready! Thank you.');
+    }
+
+    function resetContactForm() {
+      document.getElementById('contact-form').reset();
+      document.getElementById('contact-form').classList.remove('hidden');
+      document.getElementById('contact-success').classList.add('hidden');
+    }
+
+    // Resume Modal Controls & Download Generator
+    function openResumeModal() {
+      const modal = document.getElementById('resume-modal');
+      modal.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeResumeModal() {
+      const modal = document.getElementById('resume-modal');
+      modal.classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    // Certificate Lightbox Controls
+    function openCertificateModal(imgSrc, title, meta) {
+      const modal = document.getElementById('certificate-modal');
+      const img = document.getElementById('certificate-modal-img');
+      const titleEl = document.getElementById('certificate-modal-title');
+      const metaEl = document.getElementById('certificate-modal-meta');
+      img.src = imgSrc;
+      img.alt = title;
+      titleEl.textContent = title;
+      metaEl.textContent = meta;
+      modal.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeCertificateModal() {
+      const modal = document.getElementById('certificate-modal');
+      modal.classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    document.getElementById('certificate-modal').addEventListener('click', function(e) {
+      if (e.target === this) {
+        closeCertificateModal();
+      }
+    });
+
+    // Close modal on outside backdrop click or Escape key
+    document.getElementById('resume-modal').addEventListener('click', function(e) {
+      if (e.target === this) {
+        closeResumeModal();
+      }
+    });
+
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') {
+        closeResumeModal();
+        closeCertificateModal();
+      }
+    });
+
+    // Generates a clean downloadable HTML Resume file on click
+    function downloadResumeFile() {
+      const resumeHTML = `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Resume - Niel Dizon Caparas</title>
+<style>
+  body { font-family: Arial, Helvetica, sans-serif; color: #0F172A; line-height: 1.5; max-width: 820px; margin: 32px auto; padding: 0 24px; }
+  header { border-bottom: 2px solid #0F172A; padding-bottom: 14px; margin-bottom: 18px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+  .identity { display: flex; align-items: center; gap: 14px; }
+  .avatar { width: 64px; height: 64px; border-radius: 10px; object-fit: cover; object-position: top center; border: 1px solid #CBD5E1; background: #F8FAFC; }
+  h1 { margin: 0; font-size: 22px; letter-spacing: 0.5px; }
+  .role { color: #0F766E; font-weight: bold; font-size: 13px; margin-top: 3px; }
+  .contact { font-size: 12px; color: #475569; text-align: right; }
+  h2 { font-size: 11px; text-transform: uppercase; letter-spacing: 1px; color: #475569; border-bottom: 1px solid #E2E8F0; padding-bottom: 4px; margin-top: 18px; }
+  .job { margin-bottom: 12px; }
+  .job-header { display: flex; justify-content: space-between; font-weight: bold; font-size: 13px; }
+  .job-org { color: #334155; font-weight: normal; }
+  .job-date { font-size: 12px; color: #475569; }
+  p, li { font-size: 12.5px; color: #334155; margin: 3px 0; }
+  ul { padding-left: 18px; margin: 4px 0; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  @media (max-width: 640px) { .grid { grid-template-columns: 1fr; } .contact { text-align: left; } }
+</style>
+</head>
+<body>
+  <header>
+    <div class="identity">
+      <img src="image_2.jpeg" alt="Niel Dizon Caparas" class="avatar" onerror="if(!this.dataset.fallback){this.dataset.fallback='1';this.src='image.jpeg';}else{this.style.display='none';}">
+      <div>
+        <h1>NIEL DIZON CAPARAS</h1>
+        <div class="role">MEDICAL CLAIMS SPECIALIST &amp; ACCOUNTING PROFESSIONAL</div>
+      </div>
+    </div>
+    <div class="contact">
+      Angeles City, Pampanga, Philippines<br>
+      dizonniel05@gmail.com | +63965 743 6361
+    </div>
+  </header>
+
+  <h2>Professional Summary</h2>
+  <p>Detail-oriented Medical Claims Specialist and Accounting Professional, skilled in medical claims investigation, benefits verification, and financial compliance reporting. Demonstrates a proven ability to improve processing efficiency and reduce turnaround timeframes through strong analytical capabilities and effective communication with stakeholders.</p>
+
+  <h2>Professional Experience</h2>
+  <div class="job">
+    <div class="job-header">
+      <span>Medical Claims Voice Agent — <span class="job-org">Global Clinical Services BPO</span></span>
+      <span class="job-date">12/2025 – 09/2026</span>
+    </div>
+    <ul>
+      <li>Monitored claims status to facilitate efficient resolution.</li>
+      <li>Processed tasks including verifying insurance plan benefits, appeal status, reviewing appeal documents, prior authorization, proof of eligibility, and Explanation of Benefits (EOB).</li>
+    </ul>
+  </div>
+  <div class="job">
+    <div class="job-header">
+      <span>Junior Accountant — <span class="job-org">SMS Professional</span></span>
+      <span class="job-date">09/2025 – 11/2025</span>
+    </div>
+    <ul>
+      <li>Tracked income and expenses to maintain accurate financial records.</li>
+      <li>Assisted in manual BIR filing for tax compliance.</li>
+      <li>Coordinated client meetings to discuss financial status and address concerns.</li>
+    </ul>
+  </div>
+  <div class="job">
+    <div class="job-header">
+      <span>Medical Claims Voice Agent — <span class="job-org">Global Clinical Services BPO</span></span>
+      <span class="job-date">02/2025 – 08/2025</span>
+    </div>
+    <ul>
+      <li>Performed verification of insurance plan benefits, claims status, and appeal status.</li>
+      <li>Reviewed appeal documents, checked proof of eligibility, and processed prior authorizations and Explanation of Benefits (EOB).</li>
+    </ul>
+  </div>
+  <div class="job">
+    <div class="job-header">
+      <span>Accounting Staff - Internship — <span class="job-org">Global Clinical Services BPO</span></span>
+      <span class="job-date">02/2025 – 05/2025</span>
+    </div>
+    <ul>
+      <li>Recorded monthly journal entries for accurate financial tracking.</li>
+      <li>Prepared 1601C and 1601E summaries for compliance reporting and Form 2307 to facilitate compliance with withholding tax obligations.</li>
+      <li>Executed remittance recording to maintain financial accuracy and generated government remittances reports.</li>
+      <li>Prepared check vouchers for timely payment processing and timesheets to ensure correct employee compensation.</li>
+    </ul>
+  </div>
+  <div class="job">
+    <div class="job-header">
+      <span>Medical Claims Voice Agent — <span class="job-org">USHealthmark Global Corp.</span></span>
+      <span class="job-date">12/2022 – 02/2025</span>
+    </div>
+    <ul>
+      <li>Managed benefit verifications, claims status inquiries, and appeal statuses.</li>
+      <li>Responsible for reviewing appeal documents, prior authorization, proof of eligibility, and Explanation of Benefits (EOB).</li>
+    </ul>
+  </div>
+
+  <div class="grid">
+    <div>
+      <h2>Education</h2>
+      <p><strong>Bachelor of Science in Accounting Information System (2019–2025)</strong><br>City College of Angeles (CCA)</p>
+      <p style="margin-top: 8px;"><strong>Technical Vocational Livelihood (2017–2019)</strong><br>Bonifacio V. Romero Senior High School</p>
+
+      <h2>Training &amp; Certificates</h2>
+      <ul>
+        <li><strong>Medical / Healthcare Virtual Assistant Training</strong> — Renaissance VA (12/08/2026, ID: RVA-L7JWVAUF)</li>
+        <li><strong>Virtual Assistant Professional Training</strong> — Renaissance VA (12/08/2026, ID: RVA-86DQPHER)</li>
+        <li><strong>Basic Practice Set</strong> — Focused on recording and reporting financial transactions (01/2025)</li>
+        <li><strong>Xero Accounting Software</strong> — Managed all financial information, including invoices, bills, bank transactions, and contacts in one place (01/2025)</li>
+        <li><strong>Manual BIR Forms</strong> — Preparation and filing of manual BIR tax forms (01/2025)</li>
+      </ul>
+    </div>
+    <div>
+      <h2>Skills &amp; Platforms</h2>
+      <p>Verifying Insurance Benefits &amp; Proof of Eligibility, Claims Processing &amp; Claims Status Monitoring, Appeal Management &amp; Reviewing Documents, Prior Authorization, Explanation of Benefits (EOB), Xero Accounting Software, Practice Set Preparation, Manual BIR Forms Filing (1601C, 1601E, Form 2307), Financial Statement Preparation, General Ledger Management, Salesforce, Genesys, EzCap, Quickcap, Microsoft Office, Microsoft Teams</p>
+
+      <h2>Activities &amp; Honors</h2>
+      <ul>
+        <li>Member, Junior Philippine Institute of Chartered Accountants (JPICA) (01/2024 – 12/2025)</li>
+        <li>Member, Junior Philippine Institute of Accountants - CCA (01/2019 – 12/2022)</li>
+        <li>Representative (Non-Acads), Regional Mid Year Convention</li>
+        <li>Representative for Declamation in Batangas (2019)</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2>References</h2>
+  <p>Available upon request.</p>
+</body>
+</html>`;
+
+      try {
+        const blob = new Blob([resumeHTML], { type: 'text/html;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = 'Niel_Dizon_Caparas_Resume.html';
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        URL.revokeObjectURL(url);
+        showToast('Resume downloaded!');
+      } catch (err) {
+        showToast('Use Print / Save PDF to save your copy.');
+      }
+    }
+
+    // Initialize view from URL hash if present
+    window.addEventListener('DOMContentLoaded', () => {
+      loadSavedPortfolioState();
+      const rawHash = window.location.hash.replace('#', '');
+      if (rawHash.startsWith('data=')) {
+        applySharedHashState(rawHash.slice(5));
+      } else {
+        const initialHash = rawHash.toLowerCase();
+        if (validPages.includes(initialHash)) {
+          navigateTo(initialHash, false);
+        }
+      }
+    });
+
+    // =========================================================
+    // LIVE EDIT MODE, PHOTO UPLOAD, SHAREABLE LINK & EXPORT
+    // =========================================================
+    const STORAGE_KEY = 'ndc_portfolio_edits_v1';
+    let isEditMode = false;
+
+    function toggleEditMode(forceState) {
+      isEditMode = typeof forceState === 'boolean' ? forceState : !isEditMode;
+      const body = document.body;
+      const btn = document.getElementById('toggle-edit-btn');
+      const label = document.getElementById('toggle-edit-label');
+      const statusText = document.getElementById('studio-status-text');
+      const statusDot = document.getElementById('studio-status-dot');
+
+      if (isEditMode) {
+        body.classList.add('edit-mode-active');
+        btn.classList.remove('bg-teal-600', 'hover:bg-teal-500');
+        btn.classList.add('bg-emerald-600', 'hover:bg-emerald-500');
+        label.textContent = 'Done Editing';
+        statusDot.classList.remove('bg-teal-400');
+        statusDot.classList.add('bg-amber-400', 'animate-pulse');
+        statusText.innerHTML = '<strong class="text-amber-300">Edit Mode Active:</strong> Click any outlined text to edit, add skills/roles, or change photo. Auto-saved locally.';
+
+        document.querySelectorAll('[data-editable]').forEach(el => {
+          el.setAttribute('contenteditable', 'true');
+          el.setAttribute('spellcheck', 'true');
+        });
+        showToast('Edit Mode enabled — click any text to edit');
+      } else {
+        body.classList.remove('edit-mode-active');
+        btn.classList.remove('bg-emerald-600', 'hover:bg-emerald-500');
+        btn.classList.add('bg-teal-600', 'hover:bg-teal-500');
+        label.textContent = 'Edit Portfolio';
+        statusDot.classList.remove('bg-amber-400', 'animate-pulse');
+        statusDot.classList.add('bg-teal-400');
+        statusText.innerHTML = 'Live Portfolio &bull; Click <strong class="text-white">Edit Portfolio</strong> to customize text, skills &amp; photo';
+
+        document.querySelectorAll('[data-editable]').forEach(el => {
+          el.removeAttribute('contenteditable');
+        });
+        savePortfolioState();
+        showToast('Changes saved locally');
+      }
+    }
+
+    // Auto-save on input while editing
+    document.addEventListener('input', (e) => {
+      if (isEditMode && e.target && e.target.hasAttribute('data-editable')) {
+        savePortfolioState();
+      }
+    });
+
+    function collectPortfolioState() {
+      const fields = {};
+      document.querySelectorAll('[data-editable]').forEach(el => {
+        const key = el.getAttribute('data-editable');
+        if (key) fields[key] = el.innerHTML;
+      });
+      const skillsContainer = document.getElementById('skills-container');
+      const workList = document.getElementById('work-history-list');
+      const firstAvatar = document.querySelector('.profile-avatar-img');
+      const customPhoto = firstAvatar && firstAvatar.src.startsWith('data:image/') ? firstAvatar.src : null;
+
+      return {
+        fields,
+        skillsHTML: skillsContainer ? skillsContainer.innerHTML : null,
+        workHTML: workList ? workList.innerHTML : null,
+        customPhoto
+      };
+    }
+
+    function savePortfolioState() {
+      try {
+        const state = collectPortfolioState();
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        // Ignore quota errors if very large image
+      }
+    }
+
+    function applyPortfolioState(state) {
+      if (!state) return;
+      if (state.fields) {
+        Object.entries(state.fields).forEach(([key, val]) => {
+          const el = document.querySelector(`[data-editable="${key}"]`);
+          if (el) el.innerHTML = val;
+        });
+      }
+      if (state.skillsHTML) {
+        const skillsContainer = document.getElementById('skills-container');
+        if (skillsContainer) {
+          skillsContainer.innerHTML = state.skillsHTML;
+          updateSkillsCount();
+        }
+      }
+      if (state.workHTML) {
+        const workList = document.getElementById('work-history-list');
+        if (workList) workList.innerHTML = state.workHTML;
+      }
+      if (state.customPhoto) {
+        setAllProfilePhotos(state.customPhoto);
+      }
+    }
+
+    function loadSavedPortfolioState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          applyPortfolioState(JSON.parse(raw));
+        }
+      } catch (e) {
+        // Ignore parse errors
+      }
+    }
+
+    function resetPortfolioEdits() {
+      try {
+        localStorage.removeItem(STORAGE_KEY);
+        history.replaceState(null, '', window.location.pathname);
+      } catch (e) {}
+      location.reload();
+    }
+
+    // Profile Photo Upload Handler
+    function triggerPhotoUpload() {
+      const input = document.getElementById('profile-photo-input');
+      if (input) input.click();
+    }
+
+    function setAllProfilePhotos(dataUrl) {
+      document.querySelectorAll('.profile-avatar-img').forEach(img => {
+        img.src = dataUrl;
+        img.style.display = 'block';
+        if (img.nextElementSibling) {
+          img.nextElementSibling.style.display = 'none';
+        }
+      });
+    }
+
+    function handlePhotoUpload(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const img = new Image();
+        img.onload = function() {
+          // Resize cleanly so it stays lightweight for localStorage & HTML export
+          const canvas = document.createElement('canvas');
+          const maxDim = 420;
+          let w = img.width;
+          let h = img.height;
+          if (w > maxDim || h > maxDim) {
+            if (w > h) {
+              h = Math.round((h * maxDim) / w);
+              w = maxDim;
+            } else {
+              w = Math.round((w * maxDim) / h);
+              h = maxDim;
+            }
+          }
+          canvas.width = w;
+          canvas.height = h;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, w, h);
+          const compressedDataUrl = canvas.toDataURL('image/jpeg', 0.86);
+          setAllProfilePhotos(compressedDataUrl);
+          savePortfolioState();
+          showToast('Profile photo updated!');
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    // Dynamic Skills & Experience Helpers
+    function updateSkillsCount() {
+      const count = document.querySelectorAll('#skills-container .skill-badge').length;
+      const label = document.getElementById('skills-count-label');
+      if (label) label.textContent = `${count} Competencies`;
+    }
+
+    function addNewSkill() {
+      const input = document.getElementById('new-skill-input');
+      const catSelect = document.getElementById('new-skill-cat');
+      const text = input.value.trim();
+      const cat = catSelect.value;
+      if (!text) return;
+
+      const colorClasses = cat === 'claims'
+        ? 'bg-teal-50 text-teal-900 border-teal-200/80'
+        : cat === 'accounting'
+          ? 'bg-sky-50 text-sky-900 border-sky-200/80'
+          : 'bg-slate-100 text-slate-800 border-slate-200';
+
+      const badge = document.createElement('span');
+      badge.setAttribute('data-category', cat);
+      badge.className = `skill-badge inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border text-xs font-semibold ${colorClasses}`;
+      badge.innerHTML = `<span contenteditable="true">${text}</span><button type="button" onclick="removeSkillBadge(this)" class="edit-only text-rose-600 hover:text-rose-800 font-bold ml-1" title="Remove">&times;</button>`;
+
+      document.getElementById('skills-container').appendChild(badge);
+      input.value = '';
+      updateSkillsCount();
+      savePortfolioState();
+      showToast('Skill added');
+    }
+
+    function removeSkillBadge(btn) {
+      const badge = btn.closest('.skill-badge');
+      if (badge) {
+        badge.remove();
+        updateSkillsCount();
+        savePortfolioState();
+      }
+    }
+
+    function addExperienceEntry() {
+      const list = document.getElementById('work-history-list');
+      const idx = list.children.length + 1;
+      const div = document.createElement('div');
+      div.className = 'relative group';
+      div.innerHTML = `
+        <span class="absolute -left-[31px] top-1 w-3.5 h-3.5 rounded-full bg-teal-600 ring-4 ring-white"></span>
+        <div class="flex flex-wrap items-baseline justify-between gap-2">
+          <h3 data-editable="job${idx}-title" contenteditable="true" class="font-bold text-slate-900 text-base">Role Title</h3>
+          <span data-editable="job${idx}-date" contenteditable="true" class="px-2.5 py-0.5 rounded-full bg-teal-50 text-teal-800 border border-teal-200/80 text-xs font-semibold">MM/YYYY – Present</span>
+        </div>
+        <p data-editable="job${idx}-org" contenteditable="true" class="text-sm font-medium text-teal-700 mt-0.5">Company / Organization</p>
+        <ul class="text-sm text-slate-600 mt-2 space-y-1.5 list-disc list-inside leading-relaxed">
+          <li data-editable="job${idx}-b1" contenteditable="true">Describe your key responsibilities and achievements here.</li>
+        </ul>
+      `;
+      list.prepend(div);
+      savePortfolioState();
+      showToast('New role added — click fields to edit');
+    }
+
+    // Copy Shareable Link (Includes encoded edits in URL hash if customized)
+    function copyShareableLink() {
+      const state = collectPortfolioState();
+      const baseUrl = window.location.href.split('#')[0];
+      let shareUrl = baseUrl;
+
+      try {
+        const savedRaw = localStorage.getItem(STORAGE_KEY);
+        if (savedRaw) {
+          // Encode lightweight text edits (excluding large base64 photo) into URL hash so link stays portable
+          const portableState = {
+            fields: state.fields,
+            skillsHTML: state.skillsHTML,
+            workHTML: state.workHTML
+          };
+          const encoded = btoa(unescape(encodeURIComponent(JSON.stringify(portableState))));
+          if (encoded.length < 16000) {
+            shareUrl = `${baseUrl}#data=${encoded}`;
+          }
+        }
+      } catch (e) {
+        shareUrl = baseUrl;
+      }
+
+      copyText(shareUrl, 'Shareable portfolio link copied to clipboard!');
+    }
+
+    function applySharedHashState(encoded) {
+      try {
+        const decoded = decodeURIComponent(escape(atob(encoded)));
+        const parsed = JSON.parse(decoded);
+        applyPortfolioState(parsed);
+      } catch (e) {
+        // Fallback if hash is malformed
+      }
+    }
+
+    // Export / Download Standalone Edited HTML File
+    function exportEditedHTML() {
+      const wasEditing = isEditMode;
+      if (wasEditing) toggleEditMode(false);
+
+      // Clone document so all current DOM edits and embedded photo are baked cleanly into the file
+      const docClone = document.documentElement.cloneNode(true);
+      docClone.querySelector('body').classList.remove('edit-mode-active');
+      docClone.querySelectorAll('[contenteditable]').forEach(el => el.removeAttribute('contenteditable'));
+
+      const toastEl = docClone.querySelector('#toast-notification');
+      if (toastEl) {
+        toastEl.classList.add('translate-y-20', 'opacity-0');
+        toastEl.classList.remove('translate-y-0', 'opacity-100');
+      }
+
+      const fullHTML = '<!DOCTYPE html>\n' + docClone.outerHTML;
+
+      try {
+        const blob = new Blob([fullHTML], { type: 'text/html;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = 'index.html';
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        URL.revokeObjectURL(url);
+        showToast('Edited index.html exported! Ready to upload.');
+      } catch (err) {
+        showToast('Could not export file automatically.');
+      }
+
+      if (wasEditing) toggleEditMode(true);
+    }
+  </script>
+</body>
+</html>
